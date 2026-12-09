@@ -94,38 +94,35 @@ Object.assign(app, {
 
   // Login Modal (Modern, Informatif, & Minimalis)
   openLoginModal() {
-    this.createModal('modal-login', 'Masuk Portal Administrator', `
+    this.createModal('modal-login', 'Masuk sebagai admin', `
       <div class="login-modal-wrapper">
-        <div class="login-modal-hero">
-          <div class="login-badge-portal"><span class="portal-dot"></span><span>PORTAL ADMINISTRATOR</span></div>
-          <div class="login-modal-title">Pusat Kendali SaumaBox</div>
-          <div class="login-modal-desc">Kelola pustaka Game, Cinema, Musik, taksonomi, serta konfigurasi sistem dalam satu dasbor.</div>
-        </div>
+        <p class="login-modal-desc">Admin bisa menambah, mengubah, dan menghapus isi katalog serta pengaturannya.</p>
 
-        <form id="form-login" onsubmit="app.handleLoginSubmit(event)">
+        <form id="form-login" onsubmit="app.handleLoginSubmit(event)" novalidate>
           <div class="form-group">
-            <label class="form-label" style="display:flex; justify-content:space-between;"><span>Username atau ID Akun</span><span style="font-size:0.7rem; color:var(--text-muted);">Wajib</span></label>
+            <label class="form-label" for="login-username">Username</label>
             <div class="input-with-icon-wrap">
               <span class="input-leading-icon">${getIcon('user', 'ui-icon', 16)}</span>
-              <input type="text" class="form-input input-with-icon" id="login-username" name="username" required autofocus placeholder="Masukkan username..." value="">
+              <input type="text" class="form-input input-with-icon" id="login-username" name="username" required autofocus autocomplete="username" value="">
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" style="display:flex; justify-content:space-between;"><span>Kata Sandi (Password)</span><span style="font-size:0.7rem; color:var(--text-muted);">Terenkripsi</span></label>
+            <label class="form-label" for="login-password">Kata sandi</label>
             <div class="input-with-icon-wrap">
               <span class="input-leading-icon">${getIcon('lock', 'ui-icon', 16)}</span>
-              <input type="password" class="form-input input-with-icon" id="login-password" name="password" required placeholder="Masukkan kata sandi..." value="">
-              <button type="button" class="input-trailing-action" onclick="app.toggleLoginPasswordVisibility()" title="Tampilkan/sembunyikan kata sandi" aria-label="Toggle password visibility">${getIcon('eye', 'ui-icon', 15)}</button>
+              <input type="password" class="form-input input-with-icon" id="login-password" name="password" required autocomplete="current-password" value="">
+              <button type="button" class="input-trailing-action" onclick="app.toggleLoginPasswordVisibility()" aria-label="Tampilkan kata sandi">${getIcon('eye', 'ui-icon', 15)}</button>
             </div>
           </div>
 
           <div class="login-options-row">
-            <label class="login-remember-label"><input type="checkbox" name="rememberMe" value="true" checked><span>Ingat saya di perangkat ini (30 hari)</span></label>
+            <label class="login-remember-label"><input type="checkbox" name="rememberMe" value="true" checked><span>Ingat saya di perangkat ini selama 30 hari</span></label>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-login-submit">${getIcon('shield', 'ui-icon-btn', 15)} <span>Masuk Akun Administrator</span></button>
-          <div class="login-security-footer">${getIcon('lock', 'ui-icon', 12)} <span>Sesi aman terenkripsi PBKDF2 &amp; SQLite Session Token</span></div>
+          <p class="login-error" id="login-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-login-submit">Masuk</button>
         </form>
       </div>
     `);
@@ -133,12 +130,31 @@ Object.assign(app, {
 
   toggleLoginPasswordVisibility() {
     const input = document.getElementById('login-password');
-    if (input) input.type = input.type === 'password' ? 'text' : 'password';
+    if (!input) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    const btn = input.parentElement.querySelector('.input-trailing-action');
+    if (btn) btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
   },
 
   async handleLoginSubmit(e) {
     e.preventDefault();
     const form = e.target;
+    const errorEl = document.getElementById('login-error');
+    const submitBtn = form.querySelector('.btn-login-submit');
+    // Toast dimatikan di app ini, jadi pesan error ditampilkan langsung di form
+    const showError = (msg) => {
+      if (!errorEl) return showToast(msg, 'error');
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+    };
+
+    if (!form.username.value.trim() || !form.password.value) {
+      return showError('Isi username dan kata sandi.');
+    }
+
+    if (errorEl) errorEl.hidden = true;
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Memeriksa...'; }
     try {
       const res = await api.post('/api/auth/login', {
         username: form.username.value,
@@ -152,7 +168,8 @@ Object.assign(app, {
       showToast('Login berhasil', 'success');
       this.navigate('dashboard');
     } catch (err) {
-      showToast(err.message, 'error');
+      showError(err.message);
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Masuk'; }
     }
   },
 
@@ -281,7 +298,7 @@ Object.assign(app, {
           <span class="meta-fetch-icon">${getIcon('search', 'ui-icon', 14)}</span>
           <input type="text" id="meta-fetch-query" class="meta-fetch-input" placeholder="Cari judul di ${providerName} untuk isi otomatis..." value="${escapeHtml(defaultQuery || '')}">
           <button type="button" class="btn btn-secondary btn-sm meta-fetch-btn" onclick="app.fetchMetadataLookup('${type}')" title="Auto-fill data dari open database">
-            ${getIcon('sparkles', 'ui-icon-btn', 12)} <span>Auto-Fill</span>
+            ${getIcon('download', 'ui-icon-btn', 12)} <span>Auto-Fill</span>
           </button>
         </div>
         <div id="meta-fetch-results" class="meta-fetch-results-dropdown" style="display:none;"></div>
@@ -783,11 +800,11 @@ Object.assign(app, {
               <div class="profile-sheet-name">${escapeHtml(username)}</div>
               <div class="profile-sheet-handle">${escapeHtml(handle)} • ${escapeHtml(email)}</div>
               <div class="profile-sheet-badge-row">
-                <span class="badge badge-success font-mono" style="font-size:0.7rem; gap:4px;">
+                <span class="badge badge-success" style="font-size:0.7rem; gap:4px;">
                   <span style="width:6px; height:6px; border-radius:50%; background:#10b981; display:inline-block;"></span>
                   ${escapeHtml(role)}
                 </span>
-                <span class="badge badge-neutral font-mono" style="font-size:0.7rem;">Sesi Aktif</span>
+                <span class="badge badge-neutral" style="font-size:0.7rem;">Sesi Aktif</span>
               </div>
             </div>
           </div>

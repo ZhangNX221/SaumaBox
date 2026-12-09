@@ -121,6 +121,12 @@ function formatBytes(bytes, decimals = 1) {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
 }
 
+// Readable label for the uppercase type enums stored in the database
+function mediaTypeLabel(type) {
+  const labels = { PC: 'PC', EMULATOR: 'Emulator', RECOMP: 'Recomp', MOBILE: 'Mobile', MOVIE: 'Film', SERIES: 'Serial', ANIME: 'Anime' };
+  return labels[type] || type || '';
+}
+
 function formatRating(rating) {
   if (rating === null || rating === undefined || rating === '') return '-';
   const num = parseFloat(rating);
@@ -265,7 +271,7 @@ function renderDonutSvg(slices, size = 180, strokeWidth = 24) {
         ${segments}
       </svg>
       <div class="donut-center-text">
-        <span class="donut-center-val font-mono">${total}</span>
+        <span class="donut-center-val num">${total}</span>
         <span class="donut-center-sub">Total Media</span>
       </div>
     </div>
@@ -287,7 +293,7 @@ function renderRadialGaugeSvg(percentage, size = 110, strokeWidth = 10, color = 
           stroke-linecap="round" class="radial-gauge-fill" />
       </svg>
       <div class="radial-gauge-center">
-        <span class="font-mono" style="font-size:1.15rem; font-weight:700; color:var(--text-primary);">${safePercent}%</span>
+        <span class="num" style="font-size:1.15rem; font-weight:700; color:var(--text-primary);">${safePercent}%</span>
       </div>
     </div>
   `;
@@ -298,7 +304,6 @@ function getLoadingHtml(title = 'Memuat data...', subtitle = '') {
     <div class="state-container modern-loading-state" role="status" aria-live="polite">
       <div class="modern-loader-visual" aria-hidden="true">
         <div class="modern-loader-ring"></div>
-        <div class="modern-loader-core"></div>
       </div>
       <div class="state-title loader-shimmer-text">${escapeHtml(title)}</div>
       ${subtitle ? `<div class="state-desc loader-subtext">${escapeHtml(subtitle)}</div>` : ''}

@@ -33,16 +33,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-control);
-  background: rgba(229, 192, 123, 0.12);
-  color: var(--accent-color, #e5c07b);
-  border: 1px solid rgba(229, 192, 123, 0.25);
+  color: var(--text-muted);
 }
 
 .showcase-row-title {
-  font-family: 'Outfit', var(--font-sans);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -60,21 +55,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .slider-nav-btn:hover {
   background: var(--bg-surface-hover);
   color: var(--text-primary);
-  border-color: var(--accent-color);
-  transform: scale(1.06);
+}
+
+.slider-nav-btn:focus-visible,
+.showcase-view-all-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .slider-nav-btn:active {
@@ -89,17 +88,20 @@
   align-items: center;
   gap: 4px;
   cursor: pointer;
+  min-height: 36px;
   padding: 4px 8px;
   background: transparent;
   border: none;
   border-radius: var(--radius-control);
-  transition: all 0.15s ease;
-  text-decoration: none;
+  font-family: var(--font-sans);
+  transition: color 0.15s ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
 }
 
 .showcase-view-all-link:hover {
-  color: var(--text-primary);
-  background: rgba(229, 192, 123, 0.12);
+  text-decoration-color: currentColor;
 }
 
 /* Horizontal Slider Track */
@@ -165,12 +167,12 @@
   }
 
   .media-slider-track .card-type-tag {
-    font-size: 0.52rem;
+    font-size: 0.68rem;
     letter-spacing: 0.01em;
   }
 
   .media-slider-track .card-media-title {
-    font-size: 0.70rem;
+    font-size: 0.76rem;
     line-height: 1.2;
     min-height: 2.4em;
     -webkit-line-clamp: 2;
@@ -189,8 +191,8 @@
   }
 
   .media-slider-track .media-card-footer .badge {
-    font-size: 0.52rem;
-    padding: 1px 3px;
+    font-size: 0.68rem;
+    padding: 1px 4px;
     max-width: 55%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -198,7 +200,7 @@
   }
 
   .media-slider-track .media-card-footer .card-media-extra {
-    font-size: 0.56rem;
+    font-size: 0.68rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -212,8 +214,8 @@
   }
 
   .media-slider-track .poster-overlay-top .badge {
-    font-size: 0.52rem;
-    padding: 1px 3px;
+    font-size: 0.68rem;
+    padding: 1px 4px;
     max-width: 50%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -221,8 +223,8 @@
   }
 
   .media-slider-track .poster-overlay-top .badge-rating {
-    font-size: 0.55rem;
-    padding: 1px 3px;
+    font-size: 0.68rem;
+    padding: 1px 4px;
   }
 
   .showcase-row-header {
@@ -251,7 +253,7 @@
   }
 
   .showcase-view-all-link {
-    font-size: 0.70rem;
+    font-size: 0.8rem;
     padding: 2px 4px;
   }
 }

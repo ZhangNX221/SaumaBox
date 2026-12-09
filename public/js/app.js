@@ -88,6 +88,13 @@ const app = {
         e.preventDefault();
         this.openLoginModal();
       }
+
+      // Elemen role="button" non-native ikut aktif lewat Enter/Spasi seperti <button>
+      const rb = e.target.closest && e.target.closest('[role="button"]');
+      if (rb && rb === e.target && !rb.hasAttribute('onkeydown') && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        rb.click();
+      }
     });
 
     // Deteksi hash URL #login atau #admin
@@ -130,15 +137,15 @@ const app = {
         const user = this.state.user, username = user.displayName || user.username;
         const avatarMarkup = user.avatarUrl ? `<img src="${escapeHtml(user.avatarUrl)}" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : username.charAt(0).toUpperCase();
         const sec = [
-          { title: '1. Ringkasan', links: [{ id: 'dashboard', icon: 'dashboard', label: 'Dashboard', active: curTab === 'dashboard', click: "app.navigate('dashboard')" }] },
-          { title: '2. Katalog Media', links: [
+          { title: 'Ringkasan', links: [{ id: 'dashboard', icon: 'dashboard', label: 'Dashboard', active: curTab === 'dashboard', click: "app.navigate('dashboard')" }] },
+          { title: 'Katalog', links: [
             { id: 'games', icon: 'games', label: 'Katalog Game', active: curTab === 'games', click: "app.navigate('games')" },
             { id: 'cinema', icon: 'cinema', label: 'Katalog Cinema', active: curTab === 'cinema', click: "app.navigate('cinema')" },
             { id: 'music', icon: 'music', label: 'Katalog Musik', active: curTab === 'music', click: "app.navigate('music')" },
             { id: 'web', icon: 'globe', label: 'Katalog Web', active: curTab === 'web', click: "app.navigate('web')" }
           ] },
-          { title: '3. Kategori Data', links: [{ id: 'genres', icon: 'tag', label: 'Genre', active: curTab === 'taxonomy' && this.state.taxonomy?.subTab === 'genres', click: "app.navigate('taxonomy', 'genres')" }, { id: 'posters', icon: 'image', label: 'Poster', active: curTab === 'taxonomy' && this.state.taxonomy?.subTab === 'posters', click: "app.navigate('taxonomy', 'posters')" }, { id: 'platforms', icon: 'layers', label: 'Platform', active: curTab === 'taxonomy' && this.state.taxonomy?.subTab === 'platforms', click: "app.navigate('taxonomy', 'platforms')" }, { id: 'statuses', icon: 'shield', label: 'Status', active: curTab === 'taxonomy' && this.state.taxonomy?.subTab === 'statuses', click: "app.navigate('taxonomy', 'statuses')" }] },
-          { title: '4. Pengaturan', links: [{ id: 'profile', icon: 'user', label: 'Profil', active: curTab === 'settings' && this.state.settingsTab === 'profile', click: "app.navigate('settings', 'profile')" }, { id: 'layout', icon: 'palette', label: 'Tampilan', active: curTab === 'settings' && this.state.settingsTab === 'layout', click: "app.navigate('settings', 'layout')" }, { id: 'api', icon: 'code', label: 'API', active: curTab === 'settings' && this.state.settingsTab === 'api', click: "app.navigate('settings', 'api')" }, { id: 'data', icon: 'database', label: 'Atur Data', active: curTab === 'settings' && this.state.settingsTab === 'data', click: "app.navigate('settings', 'data')" }, { id: 'system', icon: 'refresh', label: 'Pembaruan', active: curTab === 'settings' && this.state.settingsTab === 'system', click: "app.navigate('settings', 'system')" }] }
+          { title: 'Kategori data', links: [{ id: 'genres', icon: 'tag', label: 'Genre', active: curTab === 'taxonomy' && this.state.taxonomy?.subTab === 'genres', click: "app.navigate('taxonomy', 'genres')" }, { id: 'posters', icon: 'image', label: 'Poster', active: curTab === 'taxonomy' && this.state.taxonomy?.subTab === 'posters', click: "app.navigate('taxonomy', 'posters')" }, { id: 'platforms', icon: 'layers', label: 'Platform', active: curTab === 'taxonomy' && this.state.taxonomy?.subTab === 'platforms', click: "app.navigate('taxonomy', 'platforms')" }, { id: 'statuses', icon: 'shield', label: 'Status', active: curTab === 'taxonomy' && this.state.taxonomy?.subTab === 'statuses', click: "app.navigate('taxonomy', 'statuses')" }] },
+          { title: 'Pengaturan', links: [{ id: 'profile', icon: 'user', label: 'Profil', active: curTab === 'settings' && this.state.settingsTab === 'profile', click: "app.navigate('settings', 'profile')" }, { id: 'layout', icon: 'palette', label: 'Tampilan', active: curTab === 'settings' && this.state.settingsTab === 'layout', click: "app.navigate('settings', 'layout')" }, { id: 'api', icon: 'code', label: 'API', active: curTab === 'settings' && this.state.settingsTab === 'api', click: "app.navigate('settings', 'api')" }, { id: 'data', icon: 'database', label: 'Atur Data', active: curTab === 'settings' && this.state.settingsTab === 'data', click: "app.navigate('settings', 'data')" }, { id: 'system', icon: 'refresh', label: 'Pembaruan', active: curTab === 'settings' && this.state.settingsTab === 'system', click: "app.navigate('settings', 'system')" }] }
         ];
 
         const secHtml = sec.map(s => `
@@ -150,7 +157,7 @@ const app = {
 
         adminSidebar.innerHTML = `
           <div class="sidebar-brand">
-            <a class="sidebar-brand-link" onclick="app.navigate('dashboard'); app.toggleAdminSidebar(false);" aria-label="Beranda Dashboard">
+            <a class="sidebar-brand-link" href="/" onclick="event.preventDefault(); app.navigate('dashboard'); app.toggleAdminSidebar(false);" aria-label="Beranda Dashboard">
               <img src="/images/logo-icon.png" class="brand-logo-img" alt="Logo" width="26" height="26">
               <span>SaumaBox</span><span class="brand-badge">Admin</span>
             </a>
@@ -160,7 +167,7 @@ const app = {
             <div class="sidebar-avatar">${avatarMarkup}</div>
             <div class="sidebar-user-info">
               <div class="sidebar-user-name">${escapeHtml(username)}</div>
-              <div class="sidebar-user-role"><span class="sidebar-status-dot"></span> Administrator</div>
+              <div class="sidebar-user-role">Administrator</div>
             </div>
           </div>
           ${secHtml}

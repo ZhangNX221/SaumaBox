@@ -28,8 +28,8 @@ Object.assign(app, {
           <div class="legend-info">
             <div class="legend-name">${s.icon} <span>${s.label}</span></div>
             <div class="legend-meta">
-              <span class="legend-count font-mono">${s.value} item</span>
-              <span class="legend-pct font-mono">${pct}%</span>
+              <span class="legend-count num">${s.value} item</span>
+              <span class="legend-pct num">${pct}%</span>
             </div>
           </div>
         </div>`;
@@ -58,7 +58,7 @@ Object.assign(app, {
               <span>${cat.icon}</span><strong>${cat.label}</strong>
               <span class="badge ${cat.badge}" style="font-size:0.7rem; padding:1px 6px;">${cat.count}</span>
             </div>
-            <div class="category-row-val font-mono"><span>${pct}%</span></div>
+            <div class="category-row-val num"><span>${pct}%</span></div>
           </div>
           <div class="chart-progress-track">
             <div class="chart-progress-fill" style="width:${pct}%; background:${cat.color};"></div>
@@ -88,7 +88,7 @@ Object.assign(app, {
               <span>${cat.icon}</span><strong>${cat.label}</strong>
               <span class="badge ${cat.badge}" style="font-size:0.7rem; padding:1px 6px;">${cat.count}</span>
             </div>
-            <div class="category-row-val font-mono"><span>${pct}%</span></div>
+            <div class="category-row-val num"><span>${pct}%</span></div>
           </div>
           <div class="chart-progress-track">
             <div class="chart-progress-fill" style="width:${pct}%; background:${cat.color};"></div>
@@ -125,7 +125,7 @@ Object.assign(app, {
               <span>${cat.icon}</span><strong>${cat.label}</strong>
               <span class="badge ${cat.badge}" style="font-size:0.7rem; padding:1px 6px;">${cat.count}</span>
             </div>
-            <div class="category-row-val font-mono"><span>${pct}%</span></div>
+            <div class="category-row-val num"><span>${pct}%</span></div>
           </div>
           <div class="chart-progress-track">
             <div class="chart-progress-fill" style="width:${pct}%; background:${cat.color};"></div>
@@ -194,8 +194,8 @@ Object.assign(app, {
     container.innerHTML = `
       <div class="dashboard-header-wrap">
         <div class="dashboard-title-group">
-          <h1 class="dashboard-main-title">Dashboard Ringkasan</h1>
-          <p class="dashboard-sub-title">Selamat datang kembali, ${escapeHtml(this.state.user.displayName || this.state.user.username)}. Seluruh koleksi pribadi Anda terkelola secara lokal.</p>
+          <h1 class="dashboard-main-title">Dashboard</h1>
+          <p class="dashboard-sub-title">Selamat datang kembali, ${escapeHtml(this.state.user.displayName || this.state.user.username)}.</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@ Object.assign(app, {
           <div class="stat-icon">${getIcon('games', 'ui-icon', 22)}</div>
           <div class="stat-info">
             <span class="stat-label">Total Permainan</span>
-            <span class="stat-value font-mono">${stats.totals.games}</span>
+            <span class="stat-value num">${stats.totals.games}</span>
             <span class="stat-sub">${stats.games.pc} PC • ${stats.games.mobile} Mobile • ${stats.games.emulator} Emu</span>
           </div>
         </div>
@@ -213,7 +213,7 @@ Object.assign(app, {
           <div class="stat-icon">${getIcon('cinema', 'ui-icon', 22)}</div>
           <div class="stat-info">
             <span class="stat-label">Film &amp; Serial</span>
-            <span class="stat-value font-mono">${stats.totals.cinema}</span>
+            <span class="stat-value num">${stats.totals.cinema}</span>
             <span class="stat-sub">${stats.cinema.movies} Film • ${stats.cinema.series} Series • ${stats.cinema.anime} Anime</span>
           </div>
         </div>
@@ -221,15 +221,15 @@ Object.assign(app, {
           <div class="stat-icon">${getIcon('music', 'ui-icon', 22)}</div>
           <div class="stat-info">
             <span class="stat-label">Lagu &amp; Trek</span>
-            <span class="stat-value font-mono">${stats.totals.music}</span>
+            <span class="stat-value num">${stats.totals.music}</span>
             <span class="stat-sub">${stats.music?.albums || 0} Album • ${stats.music?.artists || 0} Musisi</span>
           </div>
         </div>
         <div class="stat-card" onclick="app.navigate('web')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')app.navigate('web')" title="Buka Katalog Web &amp; Bookmark">
-          <div class="stat-icon" style="color:var(--accent-color);">${getIcon('globe', 'ui-icon', 22)}</div>
+          <div class="stat-icon">${getIcon('globe', 'ui-icon', 22)}</div>
           <div class="stat-info">
             <span class="stat-label">Bookmark Web</span>
-            <span class="stat-value font-mono">${stats.totals.web || 0}</span>
+            <span class="stat-value num">${stats.totals.web || 0}</span>
             <span class="stat-sub">${stats.web?.pinned || 0} Disematkan • Akses Cepat</span>
           </div>
         </div>
@@ -237,7 +237,7 @@ Object.assign(app, {
           <div class="stat-icon">${getIcon('tag', 'ui-icon', 22)}</div>
           <div class="stat-info">
             <span class="stat-label">Investasi Koleksi</span>
-            <span class="stat-value stat-value-currency font-mono">${formatRupiah(stats.totals.spending)}</span>
+            <span class="stat-value stat-value-currency num">${formatRupiah(stats.totals.spending)}</span>
             <span class="stat-sub">Estimasi belanja game PC</span>
           </div>
         </div>
@@ -290,7 +290,7 @@ Object.assign(app, {
               <div class="platform-distribution-compact">
                 <div class="platform-distribution-header">
                   <span class="platform-sub-title">${getIcon('games', 'ui-icon', 14)} <strong>Distribusi Platform Game</strong></span>
-                  <span class="badge badge-steam font-mono" style="font-size:0.7rem; padding:1px 6px;">${stats.totals.games} Game</span>
+                  <span class="badge badge-steam num" style="font-size:0.7rem; padding:1px 6px;">${stats.totals.games} Game</span>
                 </div>
                 <div class="segmented-bar-track" style="margin: 6px 0 8px;">${categoryStripHtml}</div>
                 <div class="chart-category-list compact">${categoryBarsHtml}</div>
@@ -299,20 +299,20 @@ Object.assign(app, {
               <div class="platform-distribution-compact">
                 <div class="platform-distribution-header">
                   <span class="platform-sub-title">${getIcon('cinema', 'ui-icon', 14)} <strong>Distribusi Kategori Cinema</strong></span>
-                  <span class="badge badge-purple font-mono" style="font-size:0.7rem; padding:1px 6px;">${stats.totals.cinema} Item</span>
+                  <span class="badge badge-purple num" style="font-size:0.7rem; padding:1px 6px;">${stats.totals.cinema} Item</span>
                 </div>
                 <div class="segmented-bar-track" style="margin: 6px 0 8px;">${cinemaStripHtml}</div>
                 <div class="chart-category-list compact">${cinemaBarsHtml}</div>
                 <div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
                   <span>Tontonan Selesai: <strong>${stats.totals.watched || 0} dari ${stats.totals.cinema}</strong></span>
-                  <span class="font-mono" style="color:#10b981; font-weight:700;">${stats.cinema.watched_percentage || 0}%</span>
+                  <span class="num" style="color:#10b981; font-weight:700;">${stats.cinema.watched_percentage || 0}%</span>
                 </div>
               </div>
 
               <div class="platform-distribution-compact">
                 <div class="platform-distribution-header">
                   <span class="platform-sub-title">${getIcon('music', 'ui-icon', 14)} <strong>Distribusi Platform &amp; Format Musik</strong></span>
-                  <span class="badge badge-success font-mono" style="font-size:0.7rem; padding:1px 6px;">${stats.totals.music} Trek</span>
+                  <span class="badge badge-success num" style="font-size:0.7rem; padding:1px 6px;">${stats.totals.music} Trek</span>
                 </div>
                 <div class="segmented-bar-track" style="margin: 6px 0 8px;">${musicStripHtml}</div>
                 <div class="chart-category-list compact">${musicBarsHtml}</div>

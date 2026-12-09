@@ -167,7 +167,7 @@ Object.assign(app, {
             <div class="ps-card-footer">
               <div>
                 <span class="badge ${getStatusBadgeClass(g.status)}">${escapeHtml(g.status || 'Playable')}</span>
-                ${canShowPrice && g.type === 'PC' && g.price > 0 ? `<span class="font-mono card-media-extra" style="margin-left:6px; font-weight:700;">${priceText}</span>` : ''}
+                ${canShowPrice && g.type === 'PC' && g.price > 0 ? `<span class="num card-media-extra" style="margin-left:6px; font-weight:700;">${priceText}</span>` : ''}
               </div>
               ${adminActions}
             </div>
@@ -195,7 +195,7 @@ Object.assign(app, {
             </div>
             ${isAdmin ? `
               <div class="toolbar-actions-group">
-                <button class="btn btn-primary btn-icon" onclick="app.openAddGameModal()" title="Tambah Game" aria-label="Tambah Game">${getIcon('plus', 'ui-icon-btn', 16)}</button>
+                <button class="btn btn-secondary btn-icon" onclick="app.openAddGameModal()" title="Tambah Game" aria-label="Tambah Game">${getIcon('plus', 'ui-icon-btn', 16)}</button>
                 <button class="btn btn-secondary btn-icon" onclick="app.openImportModal('games')" title="Import Data" aria-label="Import Data">${getIcon('upload', 'ui-icon-btn', 16)}</button>
                 <button class="btn btn-secondary btn-icon" onclick="app.openExportModal('games')" title="Ekspor Data" aria-label="Ekspor Data">${getIcon('download', 'ui-icon-btn', 16)}</button>
               </div>` : ''}
@@ -250,9 +250,9 @@ Object.assign(app, {
           <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
             <span style="font-size:0.85rem; color:var(--text-secondary);">Menampilkan <strong>${res.pagination.total > 0 ? (page - 1) * limit + 1 : 0}-${Math.min(page * limit, res.pagination.total)}</strong> dari <strong>${res.pagination.total}</strong> game</span>
             <div class="pagination">
-              <button class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="app.changePage('games', ${page - 1})">◀</button>
+              <button class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="app.changePage('games', ${page - 1})" aria-label="Halaman sebelumnya">${getIcon('chevronLeft', 'ui-icon', 16)}</button>
               <span style="font-size:0.85rem; font-weight:600; padding:0 6px;">Halaman ${page} dari ${this.state.games.totalPages}</span>
-              <button class="page-btn" ${page >= this.state.games.totalPages ? 'disabled' : ''} onclick="app.changePage('games', ${page + 1})">▶</button>
+              <button class="page-btn" ${page >= this.state.games.totalPages ? 'disabled' : ''} onclick="app.changePage('games', ${page + 1})" aria-label="Halaman berikutnya">${getIcon('chevronRight', 'ui-icon', 16)}</button>
             </div>
           </div>
         </div>

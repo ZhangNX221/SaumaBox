@@ -222,22 +222,15 @@
   height: 38px;
   border-radius: 50%;
   overflow: hidden;
-  background: linear-gradient(135deg, #d4af37, #996515);
-  color: #090a0f;
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 1rem;
-  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
-  border: 2px solid rgba(212, 175, 55, 0.7);
+  border: 1px solid var(--border-color);
   flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-
-.sidebar-avatar:hover {
-  border-color: #ffd700;
-  box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
 }
 
 .sidebar-avatar img {
@@ -266,18 +259,12 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
 
 .sidebar-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #10b981;
-  box-shadow: 0 0 6px #10b981;
-  display: inline-block;
+  display: none;
 }
 
 .sidebar-section {
@@ -287,13 +274,10 @@
 }
 
 .sidebar-section-title {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--text-muted);
-  padding: 4px 10px;
+  padding: 4px 12px;
   margin-bottom: 2px;
 }
 
@@ -312,7 +296,8 @@
   background: transparent;
   width: 100%;
   text-align: left;
-  transition: all 0.15s ease;
+  font-family: var(--font-sans);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .sidebar-link-content {
@@ -332,22 +317,19 @@
 .sidebar-link:hover {
   color: var(--text-primary);
   background-color: var(--bg-surface-elevated);
-  border-color: var(--border-subtle);
-  transform: translateX(2px);
 }
 
+/* Current page: gold tint and gold text, so the solid gold stays reserved for the primary action */
 .sidebar-link.active {
-  color: var(--accent-inverse);
-  background: linear-gradient(135deg, #e5c07b 0%, #d4af37 50%, #b8860b 100%);
-  border-color: rgba(255, 230, 150, 0.35);
-  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
-  font-weight: 700;
+  color: var(--accent-color);
+  background-color: var(--accent-tint);
+  font-weight: 600;
 }
 
 .sidebar-link.active .badge {
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: transparent;
   color: inherit;
-  border: none;
+  border-color: var(--accent-tint-strong);
 }
 
 .sidebar-link-btn {
@@ -380,7 +362,6 @@
   z-index: 40;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
-  backdrop-filter: blur(8px);
 }
 
 .header-container {
@@ -405,13 +386,12 @@
 }
 
 .brand-badge {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 2px 6px;
-  background: var(--bg-surface-elevated);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
-  color: var(--text-secondary);
+  border-radius: var(--radius-badge);
+  color: var(--text-muted);
 }
 
 .nav-links {
@@ -432,21 +412,24 @@
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   text-decoration: none;
+  font-family: var(--font-sans);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
   min-height: 44px; /* R-03 tap target */
 }
 
 .nav-btn:hover {
   color: var(--text-primary);
   background-color: var(--bg-surface-elevated);
-  border-color: var(--border-subtle);
 }
 
 .nav-btn.active {
-  color: var(--accent-inverse);
-  background: linear-gradient(135deg, #e5c07b 0%, #d4af37 50%, #b8860b 100%);
-  font-weight: 700;
-  border-color: rgba(255, 230, 150, 0.35);
-  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: var(--accent-color);
+  background-color: var(--accent-tint);
+  font-weight: 600;
+}
+
+.nav-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

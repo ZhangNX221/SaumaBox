@@ -190,7 +190,7 @@ Object.assign(app, {
 
             ${isAdmin ? `
               <div class="toolbar-actions-group">
-                <button class="btn btn-primary btn-icon" onclick="app.openAddCinemaModal()" title="Tambah Cinema" aria-label="Tambah Cinema">${getIcon('plus', 'ui-icon-btn', 16)}</button>
+                <button class="btn btn-secondary btn-icon" onclick="app.openAddCinemaModal()" title="Tambah Cinema" aria-label="Tambah Cinema">${getIcon('plus', 'ui-icon-btn', 16)}</button>
                 <button class="btn btn-secondary btn-icon" onclick="app.openImportModal('cinema')" title="Import Data" aria-label="Import Data">${getIcon('upload', 'ui-icon-btn', 16)}</button>
                 <button class="btn btn-secondary btn-icon" onclick="app.openExportModal('cinema')" title="Ekspor Data" aria-label="Ekspor Data">${getIcon('download', 'ui-icon-btn', 16)}</button>
               </div>
@@ -249,9 +249,9 @@ Object.assign(app, {
               Menampilkan <strong>${res.pagination.total > 0 ? (page - 1) * limit + 1 : 0}-${Math.min(page * limit, res.pagination.total)}</strong> dari total <strong>${res.pagination.total}</strong> tayangan
             </span>
             <div class="pagination">
-              <button class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="app.changePage('cinema', ${page - 1})">◀</button>
+              <button class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="app.changePage('cinema', ${page - 1})" aria-label="Halaman sebelumnya">${getIcon('chevronLeft', 'ui-icon', 16)}</button>
               <span style="font-size:0.85rem; font-weight:600; padding:0 6px;">Halaman ${page} dari ${this.state.cinema.totalPages}</span>
-              <button class="page-btn" ${page >= this.state.cinema.totalPages ? 'disabled' : ''} onclick="app.changePage('cinema', ${page + 1})">▶</button>
+              <button class="page-btn" ${page >= this.state.cinema.totalPages ? 'disabled' : ''} onclick="app.changePage('cinema', ${page + 1})" aria-label="Halaman berikutnya">${getIcon('chevronRight', 'ui-icon', 16)}</button>
             </div>
           </div>
         </div>

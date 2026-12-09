@@ -1,6 +1,8 @@
 /* ============================================================
-   SaumaBox: Personal Media Catalog Design System
-   Sesuai pedoman: docs/design/design.md & docs/prd
+   SaumaBox design tokens
+   Obsidian surfaces, one royal-gold accent. Gold marks only the
+   primary action, the current location and keyboard focus; the
+   poster art supplies every other color on screen.
    ============================================================ */
 
 :root {
@@ -17,12 +19,16 @@
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1; /* Contrast 11.5:1 (AAA) */
   --text-muted: #94a3b8;     /* Contrast 7.76:1 (AA) */
-  --accent-color: #d4af37;    /* Royal Gold metallic */
-  --accent-inverse: #090a0f;  /* Deep obsidian/onyx masculine contrast */
+  --accent-color: #d4af37;    /* Royal gold, matches the cube logo */
+  --accent-hover: #e2c158;
+  --accent-tint: rgba(212, 175, 55, 0.12);
+  --accent-tint-strong: rgba(212, 175, 55, 0.2);
+  --accent-inverse: #090a0f;  /* Text on gold, 9.6:1 */
   --focus-ring: #d4af37;
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.18);
-  --grid-line: rgba(255, 255, 255, 0.02);
+  /* Elevation only for things that float over content: menus, dialogs */
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
 
   /* Intentional Geometry Tokens */
   --radius-card: 12px;
@@ -78,8 +84,6 @@ html, body {
   line-height: 1.5;
   color: var(--text-primary);
   background-color: var(--bg-primary);
-  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
-  background-size: 24px 24px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -94,4 +98,62 @@ h1, h2, h3, h4, h5, h6 {
 
 .font-mono {
   font-family: var(--font-mono);
+}
+
+/* Numbers in Outfit line up in columns without switching to a mono costume */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Browser surfaces carry the palette too */
+::selection {
+  background: rgba(212, 175, 55, 0.32);
+  color: var(--text-primary);
+}
+
+html {
+  caret-color: var(--accent-color);
+  accent-color: var(--accent-color);
+  scrollbar-color: #33343d var(--bg-primary);
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"],
+[role="tab"],
+[role="switch"] {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* A frozen spinner reads as a hang, so it keeps turning, slowly */
+  .state-spinner,
+  .modern-loader-ring {
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* Forced colors drops box-shadow rings, so focus falls back to a system outline */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid CanvasText !important;
+    outline-offset: 2px;
+  }
 }

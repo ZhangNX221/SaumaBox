@@ -246,7 +246,7 @@ Object.assign(app, {
           <div style="display:flex; gap:8px;">
             <input type="text" class="form-input" name="url" id="web-input-url" required placeholder="https://github.com atau 192.168.10.8:8080" value="${escapeHtml(item?.url || '')}">
             <button type="button" class="btn btn-secondary btn-sm" style="flex-shrink:0; white-space:nowrap; padding:0 12px; height:38px; display:inline-flex; align-items:center; gap:6px;" onclick="app.autoFetchWebMeta()" title="Otomatis isi judul, favicon, dan warna dari URL">
-              ${getIcon('sparkles', 'ui-icon-btn', 13)} Auto-Fill
+              ${getIcon('download', 'ui-icon-btn', 13)} Auto-Fill
             </button>
           </div>
         </div>

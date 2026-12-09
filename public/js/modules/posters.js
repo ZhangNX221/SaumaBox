@@ -229,9 +229,9 @@ Object.assign(app, {
             Menampilkan <strong>${total > 0 ? (curPage - 1) * limit + 1 : 0}-${Math.min(curPage * limit, total)}</strong> dari total <strong>${total}</strong> berkas poster
           </span>
           <div class="pagination">
-            <button class="page-btn" ${curPage <= 1 ? 'disabled' : ''} onclick="app.changeTaxonomyPage(${curPage - 1})">◀</button>
+            <button class="page-btn" ${curPage <= 1 ? 'disabled' : ''} onclick="app.changeTaxonomyPage(${curPage - 1})" aria-label="Halaman sebelumnya">${getIcon('chevronLeft', 'ui-icon', 16)}</button>
             <span style="font-size:0.85rem; font-weight:600; padding:0 6px;">Halaman ${curPage} dari ${totalPages}</span>
-            <button class="page-btn" ${curPage >= totalPages ? 'disabled' : ''} onclick="app.changeTaxonomyPage(${curPage + 1})">▶</button>
+            <button class="page-btn" ${curPage >= totalPages ? 'disabled' : ''} onclick="app.changeTaxonomyPage(${curPage + 1})" aria-label="Halaman berikutnya">${getIcon('chevronRight', 'ui-icon', 16)}</button>
           </div>
         </div>
       </div>

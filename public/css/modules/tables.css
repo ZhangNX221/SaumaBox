@@ -155,10 +155,8 @@
 .data-table th {
   background-color: var(--bg-surface-elevated);
   color: var(--text-secondary);
-  font-weight: 700;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 0.78rem;
   padding: 10px 8px;
   border-bottom: 1px solid var(--border-color);
   line-height: 1.25;
@@ -312,7 +310,10 @@
   min-width: 36px;
 }
 .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.page-btn.active { background: var(--accent-color); color: var(--accent-inverse); font-weight: 700; border-color: var(--accent-color); }
+.page-btn { display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.page-btn:not(:disabled):hover { background: var(--bg-surface-elevated); }
+.page-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.page-btn.active { background: var(--accent-tint); color: var(--accent-color); font-weight: 700; border-color: var(--accent-tint-strong); }
 
 /* ============================================================
    Poster & Album Gallery Manager
@@ -352,9 +353,9 @@
   background: var(--bg-surface-elevated);
 }
 .poster-pill-btn.active {
-  background: var(--accent-color);
-  color: var(--accent-inverse);
-  border-color: var(--accent-color);
+  background: var(--accent-tint);
+  color: var(--accent-color);
+  border-color: var(--accent-tint-strong);
 }
 .btn-select-all-active {
   background: rgba(212, 175, 55, 0.15) !important;
@@ -479,8 +480,7 @@
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: rgba(15, 17, 23, 0.75);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 17, 23, 0.85);
   border: 1.5px solid rgba(255, 255, 255, 0.35);
   display: flex;
   align-items: center;
@@ -497,7 +497,6 @@
   background: var(--accent-color, #d4af37) !important;
   border-color: var(--accent-color, #d4af37) !important;
   color: #000000 !important;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
 }
 
 /* Table Checkbox Column */
@@ -543,7 +542,6 @@
   background: var(--accent-color, #d4af37) !important;
   border-color: var(--accent-color, #d4af37) !important;
   color: #000000 !important;
-  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
 }
 .table-checkbox-custom svg {
   width: 12px;
@@ -567,7 +565,6 @@
   top: 8px;
   right: 8px;
   background: rgba(15, 17, 23, 0.88);
-  backdrop-filter: blur(6px);
   color: var(--accent-color, #d4af37);
   font-size: 0.68rem;
   font-weight: 700;
@@ -582,7 +579,6 @@
   bottom: 8px;
   right: 8px;
   background: rgba(15, 17, 23, 0.88);
-  backdrop-filter: blur(6px);
   color: var(--text-secondary);
   font-size: 0.68rem;
   font-weight: 600;

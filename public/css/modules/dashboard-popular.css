@@ -72,7 +72,6 @@
 
 .popular-poster-card:hover .popular-poster-media {
   border-color: var(--accent-color);
-  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.25);
 }
 
 .popular-poster-img {
@@ -100,21 +99,18 @@
   top: 4px;
   left: 4px;
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 800;
   padding: 1px 5px;
   border-radius: 3px;
   color: #f8fafc;
-  background: rgba(9, 10, 15, 0.8);
-  backdrop-filter: blur(4px);
+  background: rgba(9, 10, 15, 0.85);
   z-index: 2;
-  letter-spacing: 0.02em;
 }
 
 .popular-poster-rank.rank-gold {
   background: linear-gradient(135deg, #e5c07b, #d4af37, #b8860b);
   color: #090a0f;
-  box-shadow: 0 2px 6px rgba(212, 175, 55, 0.45);
 }
 
 .popular-poster-rank.rank-silver {
@@ -136,9 +132,8 @@
 
 .popular-poster-rating .rating-badge {
   background: rgba(9, 10, 15, 0.85);
-  backdrop-filter: blur(6px);
   color: #f8fafc;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.65rem;
   font-weight: 700;
   padding: 2px 6px;
@@ -169,7 +164,7 @@
 }
 
 .popular-poster-sub {
-  font-size: 0.66rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -274,15 +269,11 @@
 }
 
 .slider-page-indicator {
-  font-size: 0.66rem;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--accent-color);
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  padding: 1px 6px;
-  border-radius: 4px;
-  letter-spacing: 0.03em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  padding: 1px 4px;
   user-select: none;
 }
 

@@ -72,8 +72,6 @@
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
     z-index: 998;
     opacity: 0;
     pointer-events: none;
@@ -99,12 +97,9 @@
     right: 0;
     height: calc(56px + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(18, 18, 21, 0.95);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: var(--bg-surface);
     border-top: 1px solid var(--border-color);
     z-index: 900;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
   }
 
   .bottom-nav-inner {
@@ -128,8 +123,11 @@
     height: 100%;
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 0.64rem;
+    font-size: 0.7rem;
     font-weight: 500;
+    font-family: var(--font-sans);
+    background: none;
+    border: none;
     gap: 3px;
     cursor: pointer;
     user-select: none;
@@ -158,13 +156,14 @@
   }
 
   .bottom-nav-item.active {
-    color: var(--accent-color, #e5c07b);
-    font-weight: 700;
+    color: var(--accent-color);
+    font-weight: 600;
   }
 
-  .bottom-nav-item.active .ui-icon {
-    transform: translateY(-1px) scale(1.08);
-    color: var(--accent-color, #e5c07b);
+  .bottom-nav-item:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -4px;
+    border-radius: var(--radius-control);
   }
 
   .bottom-nav-item:active {

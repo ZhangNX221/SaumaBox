@@ -32,7 +32,8 @@ const api = {
       const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        if (res.status === 401) {
+        // Password salah saat login juga 401, tapi itu bukan sesi kedaluwarsa
+        if (res.status === 401 && endpoint !== '/api/auth/login') {
           // Token expired atau unauthorized
           this.setToken('');
           if (window.onAuthExpired) {

@@ -31,77 +31,55 @@ Object.assign(app, {
     const appLogo = escapeHtml(cfg.app_logo_url || '/images/logo.png');
     const appName = escapeHtml(cfg.app_name || 'SaumaBox');
 
-    const totalCount = (isGames ? allGames.length : 0) + (isCinema ? allCinema.length : 0) + (isMusic ? allMusic.length : 0) + (isWeb ? allWeb.length : 0);
+    // The hero backdrop is the owner's own shelf: covers from the public categories only.
+    const shelfCovers = [
+      ...(isGames ? allGames : []),
+      ...(isCinema ? allCinema : []),
+      ...(isMusic ? allMusic : [])
+    ].map(item => item.cover_url).filter(Boolean).slice(0, 12);
+
+    const countButton = (key, count, label) => `
+      <button type="button" class="metric-chip" onclick="app.scrollToCategory('${key}')">
+        <span class="metric-num num">${count}</span>
+        <span class="metric-lbl">${label}</span>
+      </button>`;
 
     container.innerHTML = `
       <section class="editorial-hero">
-        <div class="hero-glow-bg" aria-hidden="true"></div>
+        ${shelfCovers.length >= 6 ? `
+          <div class="hero-shelf" aria-hidden="true">
+            ${shelfCovers.map(src => `<img src="${escapeHtml(src)}" alt="" width="120" height="180" loading="lazy" decoding="async" onerror="this.remove()">`).join('')}
+          </div>
+        ` : ''}
         <div class="hero-layout-grid">
           <div class="hero-copy-col">
-            <div class="hero-status-pill">
-              <span class="status-pulse-dot"></span>
-              <span class="status-pill-text">Pustaka Multimedia Personal • Akses Lokal Siap Pakai</span>
-            </div>
             <h1 class="hero-display-title">${bannerTitle}</h1>
             <p class="hero-lead-text">${bannerSubtitle}</p>
 
             <div class="hero-metric-strip">
-              ${isGames ? `
-                <div class="metric-chip" onclick="app.scrollToCategory('games');" role="button" tabindex="0">
-                  <span class="metric-num">${stats.totals.games}</span>
-                  <span class="metric-lbl">Permainan</span>
-                </div>
-              ` : ''}
-              ${isCinema ? `
-                <div class="metric-chip" onclick="app.scrollToCategory('cinema');" role="button" tabindex="0">
-                  <span class="metric-num">${stats.totals.cinema}</span>
-                  <span class="metric-lbl">Sinema</span>
-                </div>
-              ` : ''}
-              ${isMusic ? `
-                <div class="metric-chip" onclick="app.scrollToCategory('music');" role="button" tabindex="0">
-                  <span class="metric-num">${stats.totals.music}</span>
-                  <span class="metric-lbl">Musik</span>
-                </div>
-              ` : ''}
-              ${isWeb ? `
-                <div class="metric-chip" onclick="app.scrollToCategory('web');" role="button" tabindex="0">
-                  <span class="metric-num">${stats.totals.web || 0}</span>
-                  <span class="metric-lbl">Bookmark Web</span>
-                </div>
-              ` : ''}
-              ${showPrice && isGames ? `
-                <div class="metric-chip">
-                  <span class="metric-num font-mono">${formatRupiah(stats.totals.spending)}</span>
-                  <span class="metric-lbl">Investasi Koleksi</span>
-                </div>
-              ` : ''}
+              ${isGames ? countButton('games', stats.totals.games, 'Permainan') : ''}
+              ${isCinema ? countButton('cinema', stats.totals.cinema, 'Sinema') : ''}
+              ${isMusic ? countButton('music', stats.totals.music, 'Musik') : ''}
+              ${isWeb ? countButton('web', stats.totals.web || 0, 'Bookmark Web') : ''}
               ${!isPublic ? `
-                <div class="metric-chip" style="border-color:var(--accent-color);">
-                  <span class="metric-num">${getIcon('lock', 'ui-icon', 18)}</span>
-                  <span class="metric-lbl">Katalog Privat</span>
-                </div>
+                <span class="metric-chip metric-chip-static">
+                  ${getIcon('lock', 'ui-icon', 16)}
+                  <span class="metric-lbl">Katalog privat</span>
+                </span>
               ` : ''}
             </div>
+            ${showPrice && isGames ? `
+              <p class="hero-spend-line">Nilai koleksi game: <strong class="num">${formatRupiah(stats.totals.spending)}</strong></p>
+            ` : ''}
           </div>
 
           <div class="hero-illustration-col">
             <div class="hero-app-showcase-card">
               <div class="app-illustration-frame">
-                <img src="${appLogo}" alt="Ilustrasi ${appName}" class="app-illustration-img" loading="eager" onerror="this.src='/images/logo.png'">
+                <img src="${appLogo}" alt="" class="app-illustration-img" width="168" height="168" fetchpriority="high" onerror="this.src='/images/logo.png'">
               </div>
-              <div class="app-showcase-badge">
-                ${getIcon('sparkles', 'ui-icon', 13)}
-                <span>Pustaka Terpadu</span>
-              </div>
-              <h2 class="app-showcase-title">${appName} Hub</h2>
-              <p class="app-showcase-desc">Pusat arsip media pribadi: Permainan, Sinema, Musik, dan Bookmark Web.</p>
-              <div class="app-showcase-pillars">
-                ${isGames ? `<span class="pillar-tag">${getIcon('games', 'ui-icon', 14)} Games</span>` : ''}
-                ${isCinema ? `<span class="pillar-tag">${getIcon('cinema', 'ui-icon', 14)} Sinema</span>` : ''}
-                ${isMusic ? `<span class="pillar-tag">${getIcon('music', 'ui-icon', 14)} Musik</span>` : ''}
-                ${isWeb ? `<span class="pillar-tag">${getIcon('globe', 'ui-icon', 14)} Web</span>` : ''}
-              </div>
+              <h2 class="app-showcase-title">${appName}</h2>
+              <p class="app-showcase-desc">Arsip pribadi untuk game, film dan serial, musik, serta bookmark web.</p>
             </div>
           </div>
         </div>
@@ -111,8 +89,8 @@ Object.assign(app, {
         <section class="recent-showcase-section" id="public-showcase-section">
           <div class="showcase-control-bar">
             <div class="showcase-heading-group">
-              <h2 class="showcase-title">Pilihan Koleksi Terbaru</h2>
-              <p class="showcase-subtitle">Eksplorasi entri media terbaru per kategori dengan slider interaktif (Maksimal 10 poster per baris)</p>
+              <h2 class="showcase-title">Baru masuk koleksi</h2>
+              <p class="showcase-subtitle">Sepuluh entri terakhir dari setiap kategori.</p>
             </div>
           </div>
 
@@ -124,11 +102,11 @@ Object.assign(app, {
         <section class="recent-showcase-section" id="public-showcase-section" style="padding:48px 24px; text-align:center;">
           <div class="state-container" style="max-width:540px; margin:0 auto; padding:36px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:18px;">
             <div class="state-icon" style="color:var(--accent-color);">${getIcon('lock', 'ui-icon', 40)}</div>
-            <h3 class="state-title" style="margin-top:14px;">Visibilitas Akses Publik Nonaktif</h3>
+            <h3 class="state-title" style="margin-top:14px;">Katalog ini tidak dibuka untuk publik</h3>
             <p class="state-desc" style="color:var(--text-secondary); margin:8px 0 20px 0; font-size:0.88rem;">
-              Administrator menonaktifkan visibilitas publik untuk pengunjung. Silakan masuk untuk melihat seluruh katalog koleksi.
+              Pemilik katalog menutup tampilan publik. Masuk sebagai admin untuk melihat seluruh koleksi.
             </p>
-            <button class="btn btn-primary btn-sm" onclick="app.openLoginModal()">${getIcon('user', 'ui-icon-btn', 14)} Masuk Admin</button>
+            <button class="btn btn-primary btn-sm" onclick="app.openLoginModal()">${getIcon('user', 'ui-icon-btn', 14)} Masuk admin</button>
           </div>
         </section>
       `}
@@ -137,95 +115,47 @@ Object.assign(app, {
         <div class="footer-container">
           <div class="footer-grid">
             <div class="footer-col footer-brand-col">
-              <div class="footer-brand-wrap" onclick="app.navigate('landing')" role="button" tabindex="0" title="Beranda ${appName}">
-                <img src="${appLogo}" alt="${appName}" class="footer-brand-logo" width="30" height="30" onerror="this.src='/images/logo-icon.png'">
-                <div class="footer-brand-title-group">
-                  <span class="footer-brand-name">${appName}</span>
-                  <span class="footer-version-tag">v0.5.3</span>
-                </div>
-              </div>
+              <button type="button" class="footer-brand-wrap" onclick="app.navigate('landing')" title="Beranda ${appName}">
+                <img src="${appLogo}" alt="" class="footer-brand-logo" width="30" height="30" onerror="this.src='/images/logo-icon.png'">
+                <span class="footer-brand-name">${appName}</span>
+              </button>
               <p class="footer-brand-desc">
-                Pustaka multimedia personal mandiri. Mengarsipkan katalog game, sinema film & serial, audio lossless, serta peluncur web favorit dalam satu wadah privat yang tenang.
+                Katalog media pribadi yang berjalan di server sendiri. Data koleksi disimpan di basis data SQLite lokal.
               </p>
-              <div class="footer-pill-badge">
-                <span class="footer-pulse-dot" aria-hidden="true"></span>
-                <span>Local-First • SQLite WAL • Bebas Pelacak</span>
-              </div>
             </div>
 
-            <div class="footer-col footer-nav-col">
-              <h4 class="footer-col-title">Navigasi Pustaka</h4>
+            <nav class="footer-col footer-nav-col" aria-label="Navigasi footer">
+              <h2 class="footer-col-title">Katalog</h2>
               <ul class="footer-links-list">
-                <li><button type="button" class="footer-link-btn" onclick="app.navigate('landing')">${getIcon('dashboard', 'footer-link-icon', 14)} <span>Beranda Publik</span></button></li>
-                ${isGames ? `<li><button type="button" class="footer-link-btn" onclick="app.navigate('games')">${getIcon('games', 'footer-link-icon', 14)} <span>Katalog Games</span></button></li>` : ''}
-                ${isCinema ? `<li><button type="button" class="footer-link-btn" onclick="app.navigate('cinema')">${getIcon('cinema', 'footer-link-icon', 14)} <span>Koleksi Sinema</span></button></li>` : ''}
-                ${isMusic ? `<li><button type="button" class="footer-link-btn" onclick="app.navigate('music')">${getIcon('music', 'footer-link-icon', 14)} <span>Arsip Musik FLAC</span></button></li>` : ''}
-                ${isWeb ? `<li><button type="button" class="footer-link-btn" onclick="app.navigate('web')">${getIcon('globe', 'footer-link-icon', 14)} <span>Peluncur Web & Bookmark</span></button></li>` : ''}
+                <li><button type="button" class="footer-link-btn" onclick="app.navigate('landing')">Beranda</button></li>
+                ${isGames ? `<li><button type="button" class="footer-link-btn" onclick="app.navigate('games')">Games</button></li>` : ''}
+                ${isCinema ? `<li><button type="button" class="footer-link-btn" onclick="app.navigate('cinema')">Sinema</button></li>` : ''}
+                ${isMusic ? `<li><button type="button" class="footer-link-btn" onclick="app.navigate('music')">Musik</button></li>` : ''}
+                ${isWeb ? `<li><button type="button" class="footer-link-btn" onclick="app.navigate('web')">Bookmark web</button></li>` : ''}
               </ul>
-            </div>
-
-            <div class="footer-col footer-tech-col">
-              <h4 class="footer-col-title">Arsitektur Sistem</h4>
-              <ul class="footer-info-list">
-                <li class="footer-info-item">
-                  <span class="footer-info-icon">${getIcon('database', 'footer-mini-icon', 14)}</span>
-                  <div class="footer-info-content">
-                    <span class="footer-info-label">Basis Data SQLite</span>
-                    <span class="footer-info-sub">Penyimpanan lokal cepat dengan WAL mode</span>
-                  </div>
-                </li>
-                <li class="footer-info-item">
-                  <span class="footer-info-icon">${getIcon('shield', 'footer-mini-icon', 14)}</span>
-                  <div class="footer-info-content">
-                    <span class="footer-info-label">100% Privasi Mandiri</span>
-                    <span class="footer-info-sub">Self-hosted tanpa pelacak pihak ketiga</span>
-                  </div>
-                </li>
-                <li class="footer-info-item">
-                  <span class="footer-info-icon">${getIcon('layers', 'footer-mini-icon', 14)}</span>
-                  <div class="footer-info-content">
-                    <span class="footer-info-label">PWA & Desain Responsif</span>
-                    <span class="footer-info-sub">Optimal di perangkat mobile & desktop</span>
-                  </div>
-                </li>
-              </ul>
-            </div>
+            </nav>
 
             <div class="footer-col footer-meta-col">
-              <h4 class="footer-col-title">Proyek & Ekosistem</h4>
+              <h2 class="footer-col-title">Proyek</h2>
               <ul class="footer-links-list">
                 <li>
-                  <a href="https://github.com/sauma/SaumaBox" target="_blank" rel="noopener noreferrer" class="footer-link-btn external" title="Buka repositori GitHub di tab baru">
-                    <svg class="footer-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                    <span>Repositori GitHub</span>
-                    ${getIcon('externalLink', 'footer-ext-icon', 11)}
+                  <a href="https://github.com/ZhangNX221/SaumaBox" target="_blank" rel="noopener noreferrer" class="footer-link-btn">
+                    Kode sumber di GitHub ${getIcon('externalLink', 'footer-ext-icon', 12)}
                   </a>
                 </li>
                 <li>
-                  <span class="footer-link-btn static-item">
-                    ${getIcon('code', 'footer-link-icon', 14)}
-                    <span>Lisensi Terbuka MIT</span>
-                  </span>
+                  <a href="https://github.com/ZhangNX221/SaumaBox/releases" target="_blank" rel="noopener noreferrer" class="footer-link-btn">
+                    Catatan rilis <span class="footer-version-tag">v0.6.0</span>
+                  </a>
                 </li>
-                <li>
-                  <span class="footer-link-btn static-item">
-                    ${getIcon('refresh', 'footer-link-icon', 14)}
-                    <span>Rilis Versi 0.5.3</span>
-                  </span>
-                </li>
-                <li>
-                  <span class="footer-link-btn static-item">
-                    ${getIcon('sparkles', 'footer-link-icon', 14)}
-                    <span>Ekspor / Impor JSON & CSV</span>
-                  </span>
-                </li>
+                <li class="footer-plain-item">Lisensi MIT</li>
               </ul>
             </div>
           </div>
 
           <div class="footer-bottom-bar">
             <div class="footer-copy-text">
-              &copy; ${new Date().getFullYear()} <strong>${appName}</strong>. Seluruh koleksi tersimpan secara lokal dan mandiri.
+              &copy; ${new Date().getFullYear()} ${appName}
             </div>
 
             <div class="footer-bottom-actions">
@@ -237,12 +167,11 @@ Object.assign(app, {
               ` : `
                 <button type="button" class="footer-action-trigger" onclick="app.openLoginModal()" title="Masuk Mode Administrator (Pintasan: Ctrl + Shift + L)">
                   ${getIcon('lock', 'footer-btn-icon', 13)}
-                  <span>Masuk Admin</span>
+                  <span>Masuk admin</span>
                 </button>
               `}
-              <span class="footer-bottom-dot" aria-hidden="true">&bull;</span>
               <button type="button" class="footer-back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Kembali ke atas halaman" aria-label="Kembali ke atas">
-                <span>Ke Atas</span>
+                <span>Ke atas</span>
                 ${getIcon('chevronUp', 'footer-btn-icon', 13)}
               </button>
             </div>
@@ -362,11 +291,10 @@ Object.assign(app, {
       <section class="showcase-category-row" id="row-${cat.key}">
         <div class="showcase-row-header">
           <div class="showcase-row-title-wrap">
-            <span class="showcase-row-icon">${getIcon(cat.icon, 'ui-icon', 18)}</span>
+            <span class="showcase-row-icon" aria-hidden="true">${getIcon(cat.icon, 'ui-icon', 18)}</span>
             <h3 class="showcase-row-title">${cat.label}</h3>
-            <span class="badge badge-neutral font-mono">${items.length}</span>
-            <button class="showcase-view-all-link" onclick="app.navigate('${cat.link}')" title="Buka katalog ${cat.label}">
-              Lihat Semua ↗
+            <button class="showcase-view-all-link" onclick="app.navigate('${cat.link}')">
+              Lihat semua
             </button>
           </div>
           <div class="showcase-row-controls">
@@ -394,11 +322,10 @@ Object.assign(app, {
       <section class="showcase-category-row" id="row-web">
         <div class="showcase-row-header">
           <div class="showcase-row-title-wrap">
-            <span class="showcase-row-icon">${getIcon('globe', 'ui-icon', 18)}</span>
+            <span class="showcase-row-icon" aria-hidden="true">${getIcon('globe', 'ui-icon', 18)}</span>
             <h3 class="showcase-row-title">${cat.label}</h3>
-            <span class="badge badge-neutral font-mono">${items.length}</span>
-            <button class="showcase-view-all-link" onclick="app.navigate('web')" title="Buka katalog web lengkap">
-              Lihat Semua ↗
+            <button class="showcase-view-all-link" onclick="app.navigate('web')">
+              Lihat semua
             </button>
           </div>
         </div>
@@ -437,12 +364,12 @@ Object.assign(app, {
           <div class="poster-gradient"></div>
         </div>
         <div class="media-card-body">
-          <div class="card-type-tag">${g.type} • ${g.year || '-'}</div>
+          <div class="card-type-tag">${mediaTypeLabel(g.type)}${g.year ? ` · ${g.year}` : ''}</div>
           <h3 class="card-media-title" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</h3>
           <div class="card-media-sub">${escapeHtml(g.developer || g.publisher || g.console || 'Katalog Game')}</div>
           <div class="media-card-footer">
             <span class="badge ${getStatusBadgeClass(g.status)}">${escapeHtml(g.status || 'Tersedia')}</span>
-            <span class="font-mono card-media-extra" style="font-weight:600;">${priceText}</span>
+            <span class="num card-media-extra" style="font-weight:600;">${priceText}</span>
           </div>
         </div>
       </article>
@@ -462,7 +389,7 @@ Object.assign(app, {
           <div class="poster-gradient"></div>
         </div>
         <div class="media-card-body">
-          <div class="card-type-tag">${c.type} • ${c.year || '-'}</div>
+          <div class="card-type-tag">${mediaTypeLabel(c.type)}${c.year ? ` · ${c.year}` : ''}</div>
           <h3 class="card-media-title" title="${escapeHtml(c.title)}">${escapeHtml(c.title)}</h3>
           <div class="card-media-sub">${escapeHtml(c.genre || c.studio || 'Katalog Cinema')}</div>
           <div class="media-card-footer">
@@ -487,12 +414,12 @@ Object.assign(app, {
           <div class="poster-gradient"></div>
         </div>
         <div class="media-card-body">
-          <div class="card-type-tag">MUSIK • ${m.year || '-'}</div>
+          <div class="card-type-tag">Musik${m.year ? ` · ${m.year}` : ''}</div>
           <h3 class="card-media-title" title="${escapeHtml(m.title)}">${escapeHtml(m.title)}</h3>
           <div class="card-media-sub">${escapeHtml(m.artist || 'Artis')} • ${escapeHtml(m.album || 'Album')}</div>
           <div class="media-card-footer">
             <span class="badge badge-neutral">${escapeHtml(m.genre || 'Musik')}</span>
-            <span class="font-mono card-media-extra">${m.rating ? formatRating(m.rating) : (m.year || '')}</span>
+            <span class="num card-media-extra">${m.rating ? formatRating(m.rating) : (m.year || '')}</span>
           </div>
         </div>
       </article>
@@ -537,7 +464,7 @@ Object.assign(app, {
             <tr><td>Kapasitas Penyimpanan</td><td class="font-mono">${escapeHtml(item.size_gb ? item.size_gb + ' GB' : '-')}</td></tr>
             <tr><td>Skor Penilaian</td><td class="font-mono">${formatRating(item.rating)}</td></tr>
             <tr><td>Status Koleksi</td><td><span class="badge ${getStatusBadgeClass(item.status)}">${escapeHtml(item.status || '-')}</span></td></tr>
-            ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Akses Halaman Download ↗</a></td></tr>` : ''}
+            ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Buka halaman unduhan ${getIcon('externalLink', 'ui-icon', 12)}</a></td></tr>` : ''}
           </table>
         `;
       } else if (category === 'cinema') {
@@ -555,7 +482,7 @@ Object.assign(app, {
             ${item.total_seasons ? `<tr><td>Jumlah Musim</td><td class="font-mono">${item.total_seasons} musim</td></tr>` : ''}
             <tr><td>Skor IMDb</td><td class="font-mono">${formatRating(item.rating)}</td></tr>
             <tr><td>Status Menonton</td><td><span class="badge ${item.watched ? 'badge-success' : 'badge-neutral'}">${item.watched ? 'Sudah Ditonton' : 'Belum Ditonton'}</span></td></tr>
-            ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Akses Halaman Download ↗</a></td></tr>` : ''}
+            ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Buka halaman unduhan ${getIcon('externalLink', 'ui-icon', 12)}</a></td></tr>` : ''}
           </table>
         `;
       } else if (category === 'music') {
@@ -571,7 +498,7 @@ Object.assign(app, {
             <tr><td>Ukuran Berkas</td><td class="font-mono">${item.size_mb ? item.size_mb + ' MB' : '-'}</td></tr>
             <tr><td>Skor Penilaian</td><td class="font-mono">${formatRating(item.rating)}</td></tr>
             <tr><td>Tanda Favorit</td><td>${item.is_favorite ? '<span class="badge badge-danger">Favorit</span>' : '<span class="badge badge-neutral">Standar</span>'}</td></tr>
-            ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Akses Halaman Download ↗</a></td></tr>` : ''}
+            ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Buka halaman unduhan ${getIcon('externalLink', 'ui-icon', 12)}</a></td></tr>` : ''}
             ${item.notes ? `<tr><td>Catatan Pribadi</td><td>${escapeHtml(item.notes)}</td></tr>` : ''}
           </table>
         `;

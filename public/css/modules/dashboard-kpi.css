@@ -40,34 +40,33 @@
 /* 1. KPI Stats Ribbon Grid */
 .stats-ribbon {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
 }
 
 .stat-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
+  padding: 16px 18px;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 10px;
   cursor: pointer;
   user-select: none;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
   min-height: 88px;
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--text-secondary);
-  box-shadow: var(--shadow-md);
+  border-color: #4a4b55;
+  background-color: var(--bg-surface-elevated);
 }
 
 .stat-card:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
 }
 
 .stat-card:focus-visible {
@@ -76,21 +75,15 @@
 }
 
 .stat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  color: var(--text-primary);
-  transition: transform 0.2s ease;
+  color: var(--text-muted);
 }
 
-.stat-card:hover .stat-icon {
-  transform: scale(1.05);
+.stat-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 .stat-info {
@@ -101,25 +94,24 @@
 }
 
 .stat-label {
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 2px;
 }
 
 .stat-value {
-  font-size: 1.65rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
   color: var(--text-primary);
-  line-height: 1.1;
+  line-height: 1.15;
   margin-bottom: 4px;
 }
 
 .stat-value-currency {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
+  white-space: nowrap;
 }
 
 .stat-sub {
@@ -191,10 +183,6 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.chart-card:hover {
-  border-color: var(--text-muted);
-  box-shadow: var(--shadow-sm);
-}
 
 .chart-card-header {
   display: flex;
@@ -280,14 +268,13 @@
 .music-metric-val {
   font-size: 1.2rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
 .music-metric-lbl {
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   color: var(--text-secondary);
-  text-transform: uppercase;
   margin-top: 2px;
 }
 
@@ -307,11 +294,9 @@
 }
 
 .sub-analytics-title {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 8px;
   display: flex;
   align-items: center;

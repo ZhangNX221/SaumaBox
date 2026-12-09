@@ -6,7 +6,7 @@
   align-items: center;
   background-color: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   padding: 3px;
   gap: 2px;
 }
@@ -22,9 +22,9 @@
   color: var(--text-secondary);
   background: transparent;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 6px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .view-toggle-btn .ui-icon {
@@ -36,9 +36,8 @@
 }
 
 .view-toggle-btn.active {
-  background-color: var(--accent-color);
-  color: var(--accent-inverse);
-  font-weight: 700;
+  background-color: var(--accent-tint);
+  color: var(--accent-color);
 }
 
 .view-toggle-btn:focus-visible {
@@ -144,13 +143,11 @@
   justify-content: center;
   cursor: pointer;
   font-size: 0.9rem;
-  transition: all 0.15s ease;
-  backdrop-filter: blur(4px);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .ps-heart-btn:hover {
   background: rgba(0, 0, 0, 0.85);
-  transform: scale(1.1);
 }
 
 .ps-heart-btn.active {

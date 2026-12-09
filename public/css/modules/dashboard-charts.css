@@ -36,10 +36,8 @@
 }
 
 .donut-center-sub {
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-top: 4px;
 }
 

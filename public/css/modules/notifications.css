@@ -19,7 +19,7 @@
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -58,10 +58,9 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-float);
   z-index: 1000;
   overflow: hidden;
-  backdrop-filter: blur(16px);
   display: flex;
   flex-direction: column;
   animation: notifDropdownIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -157,8 +156,8 @@
 }
 
 .notif-item.unread {
-  background: rgba(99, 102, 241, 0.08);
-  border-color: rgba(99, 102, 241, 0.25);
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-color);
 }
 
 .notif-item.read {
@@ -222,7 +221,6 @@
   background: var(--accent-color);
   flex-shrink: 0;
   margin-top: 6px;
-  box-shadow: 0 0 6px rgba(212, 175, 55, 0.6);
 }
 
 .notif-empty {

@@ -111,9 +111,8 @@
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(99, 102, 241, 0.14);
+  background: var(--accent-tint);
   color: var(--accent-color);
-  letter-spacing: 0.04em;
   display: inline-block;
 }
 

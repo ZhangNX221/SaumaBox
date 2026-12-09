@@ -176,10 +176,8 @@
   justify-content: center;
   text-align: center;
   padding: 12px 6px 10px 6px;
-  background: rgba(26, 27, 32, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   cursor: pointer;
   text-decoration: none;
@@ -189,19 +187,16 @@
               background 0.2s ease;
   min-height: 108px;
   user-select: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   overflow: hidden;
 }
 
 .web-app-tile:hover {
-  transform: translateY(-3px);
-  background: rgba(34, 36, 43, 0.85);
-  border-color: rgba(212, 175, 55, 0.35);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  background: var(--bg-surface-elevated);
+  border-color: #4a4b55;
 }
 
 .web-app-tile:active {
-  transform: translateY(-1px) scale(0.98);
+  transform: scale(0.98);
 }
 
 .web-app-tile:focus-visible {
@@ -220,13 +215,7 @@
   margin-bottom: 6px;
   position: relative;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
   overflow: hidden;
-  transition: transform 0.2s ease;
-}
-
-.web-app-tile:hover .web-app-icon-wrap {
-  transform: scale(1.05);
 }
 
 .web-app-icon-img {
@@ -262,7 +251,7 @@
 }
 
 .web-app-domain {
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   color: var(--text-muted, #94a3b8);
   font-family: var(--font-mono);
   width: 100%;
@@ -454,9 +443,6 @@
   .web-app-title {
     font-size: 0.72rem;
   }
-  .web-app-domain {
-    font-size: 0.6rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -546,9 +532,6 @@
   .web-app-title {
     font-size: 0.72rem;
   }
-  .web-app-domain {
-    font-size: 0.6rem;
-  }
   .web-app-admin-actions {
     opacity: 1;
     pointer-events: auto;
@@ -591,11 +574,11 @@
     font-size: 0.95rem;
   }
   .web-app-title {
-    font-size: 0.67rem;
+    font-size: 0.74rem;
     line-height: 1.15;
   }
   .web-app-domain {
-    font-size: 0.56rem;
+    display: none;
   }
   .web-app-pin {
     top: 3px;
@@ -628,9 +611,6 @@
     height: 18px;
   }
   .web-app-title {
-    font-size: 0.6rem;
-  }
-  .web-app-domain {
-    font-size: 0.5rem;
+    font-size: 0.7rem;
   }
 }

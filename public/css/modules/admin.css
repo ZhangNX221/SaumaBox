@@ -28,11 +28,9 @@
 }
 
 .settings-group-title {
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -130,8 +128,7 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-card);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: var(--accent-tint);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -156,10 +153,8 @@
 }
 
 .system-tile-label {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   font-weight: 600;
 }
 
@@ -291,8 +286,6 @@
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -332,11 +325,9 @@
 }
 
 .api-section-title {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 6px;

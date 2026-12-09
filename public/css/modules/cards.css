@@ -20,7 +20,7 @@
 }
 
 .showcase-title {
-  font-family: 'Outfit', var(--font-sans);
+  font-family: var(--font-sans);
   font-size: clamp(1.4rem, 2.5vw, 1.9rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -50,13 +50,13 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   padding: 8px 16px;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
   min-height: 42px;
   display: inline-flex;
   align-items: center;
@@ -70,19 +70,18 @@
 }
 
 .showcase-tab-btn .tab-count {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 2px 7px;
-  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.74rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-badge);
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
   color: var(--text-muted);
 }
 
 .showcase-tab-btn.active .tab-count {
-  background: rgba(0, 0, 0, 0.2);
-  color: var(--accent-inverse);
-  border-color: rgba(0, 0, 0, 0.15);
+  color: var(--accent-color);
+  border-color: var(--accent-tint-strong);
 }
 
 .showcase-tab-btn:hover {
@@ -91,11 +90,9 @@
 }
 
 .showcase-tab-btn.active {
-  background: linear-gradient(135deg, #e5c07b 0%, #d4af37 50%, #b8860b 100%);
-  color: var(--accent-inverse);
-  border-color: rgba(255, 230, 150, 0.35);
-  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  font-weight: 700;
+  background: var(--accent-tint);
+  color: var(--accent-color);
+  border-color: var(--accent-tint-strong);
 }
 
 .showcase-tab-btn:focus-visible {
@@ -177,8 +174,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.2s ease;
   cursor: pointer;
   position: relative;
   text-align: left;
@@ -186,13 +182,11 @@
 }
 
 .media-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--text-secondary);
-  box-shadow: var(--shadow-md);
+  border-color: #4a4b55;
 }
 
 .media-card:active {
-  transform: translateY(-1px) scale(0.99);
+  transform: scale(0.99);
 }
 
 .media-card:focus-visible {
@@ -249,14 +243,12 @@
 }
 
 .badge-rating {
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color: rgba(9, 9, 11, 0.85);
   color: #facc15;
-  border: 1px solid rgba(250, 204, 21, 0.4);
-  font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.78rem;
-  padding: 3px 8px;
-  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  padding: 2px 7px;
+  border-radius: var(--radius-badge);
 }
 
 /* Card Body */
@@ -270,12 +262,10 @@
 }
 
 .card-type-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .card-media-title {
