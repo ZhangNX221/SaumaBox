@@ -4,7 +4,7 @@
 
 Object.assign(app, {
   renderSettingsSystem(s) {
-    const curVer = 'v0.5.3';
+    const curVer = 'v0.6.0';
     return `
       <div style="display:flex; flex-direction:column; gap:20px;">
         <!-- Card Utama: Status & Pembaruan Sistem -->
@@ -18,7 +18,7 @@ Object.assign(app, {
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   <h2 style="font-size:1.15rem; margin:0;">Pembaruan Sistem SaumaBox</h2>
                   <span class="badge badge-success font-mono" id="system-version-badge" style="font-size:0.75rem;">${curVer}</span>
-                  <span class="badge badge-neutral font-mono" style="font-size:0.7rem;">Stable</span>
+                  <span class="badge badge-neutral" style="font-size:0.7rem;">Stable</span>
                 </div>
                 <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">
                   Pusat kendali versi aplikasi dan sinkronisasi repositori GitHub.
@@ -64,7 +64,7 @@ Object.assign(app, {
           <!-- Tombol Aksi: Periksa Update & Update Sekarang -->
           <div class="system-update-actions">
             <button type="button" class="btn btn-secondary" id="btn-check-update" onclick="app.checkForUpdates()" style="gap:7px;">
-              ${getIcon('sparkles', 'ui-icon-btn', 14)}
+              ${getIcon('refresh', 'ui-icon-btn', 14)}
               <span id="btn-check-text">Periksa Update</span>
             </button>
             <button type="button" class="btn btn-primary" id="btn-apply-update" onclick="app.applySystemUpdate()" style="gap:7px;" disabled>
@@ -81,7 +81,7 @@ Object.assign(app, {
         <div class="module-card">
           <h3 style="font-size:1.05rem; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
             <span style="color:var(--accent-color);">${getIcon('layers', 'ui-icon', 16)}</span>
-            Catatan Pembaruan Terkini (v0.5.3)
+            Catatan Pembaruan Terkini (v0.6.0)
           </h3>
           <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:14px;">
             Peningkatan fitur, efisiensi penyimpanan, dan perbaikan antarmuka pada rilis ini:
@@ -89,27 +89,23 @@ Object.assign(app, {
           <div class="changelog-list">
             <div class="changelog-item">
               <span class="changelog-tag tag-ui">Antarmuka</span>
-              <span><strong>Redesain Form Tambah &amp; Edit Minimalis:</strong> Seluruh modul formulir katalog (Game, Sinema, Musik, Poster, Tautan, Taksonomi) dirancang ulang menjadi ringkas, hemat ruang vertikal, dan ergonomis sesuai standar antislop.</span>
+              <span><strong>Tampilan lebih tenang:</strong> Layout, tema gelap, dan emas tetap sama. Glow, gradien, blur, dan label huruf kapital dihapus. Emas solid kini hanya untuk tombol aksi utama, posisi aktif ditandai tint emas tipis.</span>
             </div>
             <div class="changelog-item">
-              <span class="changelog-tag tag-new">Fitur Baru</span>
-              <span><strong>Generasi ID Unik Otomatis &amp; Relasi Tautan:</strong> Setiap item baru otomatis mendapatkan penanda ID unik ringkas untuk memudahkan penautan relasi antar konten secara instan.</span>
+              <span class="changelog-tag tag-new">Beranda</span>
+              <span><strong>Rak cover di hero:</strong> Latar hero kini memakai cover dari koleksi Anda sendiri. Jumlah per kategori bisa diklik untuk langsung ke barisnya.</span>
             </div>
             <div class="changelog-item">
-              <span class="changelog-tag tag-ui">Antarmuka</span>
-              <span><strong>Mode Tabel &amp; Checkbox Seleksi Galeri Poster:</strong> Dukungan beralih ke mode tabel terstruktur pada modul Poster dengan multi-select checkbox dan tombol aksi ikonik ringkas.</span>
-            </div>
-            <div class="changelog-item">
-              <span class="changelog-tag tag-ui">Antarmuka</span>
-              <span><strong>Dropdown Kategori Langsung &amp; Navigasi Rapi:</strong> Dropdown filter menampilkan label kategori aktif tanpa teks 'Kategori' redundan, serta navbar mobile disederhanakan (Dashboard, Menu, Pengaturan).</span>
+              <span class="changelog-tag tag-system">Perbaikan</span>
+              <span><strong>Pesan password salah:</strong> Login dengan password salah sekarang menampilkan pesan di form, tidak lagi diam-diam memuat ulang modal.</span>
             </div>
             <div class="changelog-item">
               <span class="changelog-tag tag-ui">Mobile</span>
-              <span><strong>Optimasi Navbar Mobile &amp; Profil Pengguna:</strong> Tombol profil akun diposisikan strategis di samping Dashboard, tab navigasi mobile dibatasi 4 dengan slider horizontal halus, dan footer mobile ultra-minimalis.</span>
+              <span><strong>Teks kecil lebih terbaca:</strong> Badge kartu, peringkat poster, dan label statistik di layar ponsel dinaikkan ukurannya.</span>
             </div>
             <div class="changelog-item">
-              <span class="changelog-tag tag-system">Stabilitas</span>
-              <span><strong>Kompatibilitas Update Docker &amp; ZimaOS:</strong> Penyesuaian skrip in-app updater untuk unduhan rilis stabil pada kontainer tanpa git di server ZimaOS.</span>
+              <span class="changelog-tag tag-system">Aksesibilitas</span>
+              <span><strong>Keyboard dan gerak:</strong> Elemen yang bisa diklik dapat dipakai dengan Enter dan Spasi, cincin fokus terlihat, dan animasi mengikuti pengaturan kurangi gerak.</span>
             </div>
           </div>
         </div>
@@ -171,7 +167,7 @@ Object.assign(app, {
         if (statusBadge) statusBadge.innerHTML = '<span class="badge badge-success" style="font-size:0.75rem;">✓ Sistem Mutakhir</span>';
         if (banner) { banner.className = 'system-update-banner success'; }
         if (title) title.textContent = 'SaumaBox Berjalan Pada Versi Terbaru';
-        if (desc) desc.innerHTML = `Aplikasi Anda sudah sinkron dengan versi rilis/commit terbaru (<strong>${res.latestVersion || res.currentVersion || 'v0.5.3'}</strong>). Tidak ada pembaruan tertunda.`;
+        if (desc) desc.innerHTML = `Aplikasi Anda sudah sinkron dengan versi rilis/commit terbaru (<strong>${res.latestVersion || res.currentVersion || 'v0.6.0'}</strong>). Tidak ada pembaruan tertunda.`;
         if (btnApply) btnApply.disabled = true;
         showToast('SaumaBox sudah dalam versi terbaru.', 'info');
       }

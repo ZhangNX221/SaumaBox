@@ -7,15 +7,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.5.3"><img src="https://img.shields.io/badge/version-v0.5.3-blue.svg" alt="Version"></a>
+  <a href="https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.6.0"><img src="https://img.shields.io/badge/version-v0.6.0-blue.svg" alt="Version"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-22.x-green.svg" alt="Node.js"></a>
   <a href="https://sqlite.org/"><img src="https://img.shields.io/badge/Database-SQLite%20(WAL%20Mode)-003B57.svg" alt="Database"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License"></a>
 </p>
 
-<p align="center">
-  <img src="docs/images/preview.jpg" alt="Pratinjau Antarmuka SaumaBox">
-</p>
+<p align="center"><img src="docs/images/beranda.webp" alt="Beranda SaumaBox: rak cover koleksi di hero, jumlah per kategori, dan baris koleksi terbaru" width="860"></p>
 
 ---
 
