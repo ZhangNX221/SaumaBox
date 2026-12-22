@@ -463,7 +463,8 @@ Object.assign(app, {
             ` : ''}
             <tr><td>Kapasitas Penyimpanan</td><td class="num">${escapeHtml(item.size_gb ? item.size_gb + ' GB' : '-')}</td></tr>
             <tr><td>Skor Penilaian</td><td class="num">${formatRating(item.rating)}</td></tr>
-            <tr><td>Status Koleksi</td><td><span class="badge ${getStatusBadgeClass(item.status)}">${escapeHtml(item.status || '-')}</span></td></tr>
+            <tr><td>Status Main</td><td>${getPlayStatusBadge(item.play_status) || '-'}</td></tr>
+            <tr><td>Status Kepemilikan</td><td><span class="badge ${getStatusBadgeClass(item.status)}">${escapeHtml(item.status || '-')}</span></td></tr>
             ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Buka halaman unduhan ${getIcon('externalLink', 'ui-icon', 12)}</a></td></tr>` : ''}
           </table>
         `;

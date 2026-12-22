@@ -3,9 +3,18 @@ const router = express.Router();
 const { getDb, logActivity } = require('../db');
 const { requireAuth } = require('../auth');
 const { getAccess, requireCatalogAccess } = require('../publicAccess');
-const { cleanPrice, cleanRating, cleanYear, cleanSizeGb, cleanCompleted } = require('../parser');
+const { cleanPrice, cleanRating, cleanYear, cleanSizeGb, cleanCompleted, cleanPlayStatus } = require('../parser');
 
 router.use(requireCatalogAccess('games'));
+
+// `completed` selalu mengikuti play_status. Klien lama yang hanya mengirim completed tetap didukung
+function resolvePlayStatus(body, type, existing = null) {
+  if (body.play_status !== undefined) return cleanPlayStatus(body.play_status, type);
+  const current = existing ? existing.play_status : '';
+  if (body.completed === undefined) return cleanPlayStatus(current, type);
+  if (cleanCompleted(body.completed)) return 'Completed';
+  return current === 'Completed' ? '' : cleanPlayStatus(current, type);
+}
 
 // Harga dihapus dari jawaban, bukan hanya disembunyikan di tampilan
 function withoutPrice(game) {
@@ -19,6 +28,7 @@ router.get('/', (req, res) => {
   const {
     type,
     completed,
+    play_status,
     q,
     platform,
     status,
@@ -41,6 +51,11 @@ router.get('/', (req, res) => {
   if (completed !== undefined && completed !== 'ALL' && completed !== '') {
     conditions.push('completed = ?');
     params.push(parseInt(completed, 10) === 1 ? 1 : 0);
+  }
+
+  if (play_status && play_status !== 'ALL') {
+    conditions.push('play_status = ?');
+    params.push(play_status === 'NONE' ? '' : play_status);
   }
 
   if (q && q.trim()) {
@@ -72,7 +87,7 @@ router.get('/', (req, res) => {
   const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
 
   // Validasi sort column
-  const allowedSortCols = ['id', 'title', 'year', 'release_date', 'genre', 'developer', 'publisher', 'rating', 'price', 'platform', 'status', 'console', 'size_gb', 'completed'];
+  const allowedSortCols = ['id', 'title', 'year', 'release_date', 'genre', 'developer', 'publisher', 'rating', 'price', 'platform', 'status', 'console', 'size_gb', 'completed', 'play_status'];
   const showPrices = getAccess(req).prices;
   // Urutan menurut harga juga membocorkan harga
   const canSort = allowedSortCols.includes(sort_by) && (showPrices || sort_by !== 'price');
@@ -159,8 +174,7 @@ router.post('/', requireAuth, (req, res) => {
     port_developer,
     port_version,
     enhancements,
-    cover_url,
-    completed = 0
+    cover_url
   } = req.body;
 
   if (!title || !title.trim()) {
@@ -170,13 +184,15 @@ router.post('/', requireAuth, (req, res) => {
   const validTypes = ['PC', 'EMULATOR', 'RECOMP', 'MOBILE'];
   const safeType = validTypes.includes(type.toUpperCase()) ? type.toUpperCase() : 'PC';
 
+  const playStatus = resolvePlayStatus(req.body, safeType);
+
   const stmt = db.prepare(`
     INSERT INTO games (
       type, title, year, release_date, genre, publisher, developer, size_gb, rating, status,
       platform, price, console, emulator, rom_format, port_year,
       port_developer, port_version, enhancements, cover_url,
-      system_requirements, trailer_url, screenshot_url, completed, download_url
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      system_requirements, trailer_url, screenshot_url, completed, play_status, download_url
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   const result = stmt.run(
@@ -203,7 +219,8 @@ router.post('/', requireAuth, (req, res) => {
     req.body.system_requirements ? req.body.system_requirements.trim() : '',
     req.body.trailer_url ? req.body.trailer_url.trim() : '',
     req.body.screenshot_url ? req.body.screenshot_url.trim() : '',
-    cleanCompleted(completed),
+    playStatus === 'Completed' ? 1 : 0,
+    playStatus,
     req.body.download_url ? req.body.download_url.trim() : ''
   );
 
@@ -244,13 +261,14 @@ router.put('/:id', requireAuth, (req, res) => {
     system_requirements = existing.system_requirements,
     trailer_url = existing.trailer_url,
     screenshot_url = existing.screenshot_url,
-    completed = existing.completed,
     download_url = existing.download_url
   } = req.body;
 
   if (!title || !title.trim()) {
     return res.status(400).json({ error: 'Judul game wajib diisi.' });
   }
+
+  const playStatus = resolvePlayStatus(req.body, type.toUpperCase(), existing);
 
   const stmt = db.prepare(`
     UPDATE games SET
@@ -259,7 +277,7 @@ router.put('/:id', requireAuth, (req, res) => {
       console = ?, emulator = ?, rom_format = ?, port_year = ?,
       port_developer = ?, port_version = ?, enhancements = ?, cover_url = ?,
       system_requirements = ?, trailer_url = ?, screenshot_url = ?,
-      completed = ?, download_url = ?,
+      completed = ?, play_status = ?, download_url = ?,
       updated_at = datetime('now')
     WHERE id = ?
   `);
@@ -288,7 +306,8 @@ router.put('/:id', requireAuth, (req, res) => {
     system_requirements ? system_requirements.trim() : '',
     trailer_url ? trailer_url.trim() : '',
     screenshot_url ? screenshot_url.trim() : '',
-    cleanCompleted(completed),
+    playStatus === 'Completed' ? 1 : 0,
+    playStatus,
     download_url ? download_url.trim() : '',
     req.params.id
   );
@@ -305,7 +324,8 @@ router.patch('/:id/toggle-completed', requireAuth, (req, res) => {
   if (!existing) return res.status(404).json({ error: 'Game tidak ditemukan.' });
 
   const newCompleted = existing.completed === 1 ? 0 : 1;
-  db.prepare("UPDATE games SET completed = ?, updated_at = datetime('now') WHERE id = ?").run(newCompleted, req.params.id);
+  db.prepare("UPDATE games SET completed = ?, play_status = ?, updated_at = datetime('now') WHERE id = ?")
+    .run(newCompleted, newCompleted ? 'Completed' : '', req.params.id);
 
   logActivity(db, 'TOGGLE_COMPLETED', 'games', req.params.id, existing.title, `Completed status changed to ${newCompleted}`);
   res.json({ success: true, id: existing.id, completed: newCompleted });

@@ -227,15 +227,6 @@ function initDb(database) {
     `);
   }
 
-  // Migrasi penyelarasan status kepemilikan game ke daftar resmi ownership_statuses
-  try {
-    database.exec("UPDATE games SET completed = 1 WHERE status = 'Completed'");
-    database.exec("UPDATE games SET enhancements = 'Playable (60 FPS)' WHERE status = 'Playable (60 FPS)' AND (enhancements IS NULL OR enhancements = '')");
-    database.exec("UPDATE games SET status = 'Purchase' WHERE status IN ('Playable (60 FPS)', 'Completed')");
-    database.exec("UPDATE games SET status = 'Free' WHERE status IN ('Playable', 'Installed')");
-    database.exec("UPDATE games SET status = 'Purchase' WHERE status NOT IN ('Crack', 'Free', 'Free EGS', 'Free Ubisoft', 'Link EGS', 'Link Steam', 'Link Ubisoft', 'Purchase', 'Wishlist')");
-  } catch (_) {}
-
   // Default app settings
   const defaultSettings = [
     ['app_name', 'SaumaBox'],

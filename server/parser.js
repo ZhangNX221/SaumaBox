@@ -47,6 +47,18 @@ function cleanWatched(val) {
   return (str === 'sudah' || str === 'ya' || str === 'yes' || str === 'completed' || str === 'tamat' || str === 'sudah tamat' || str === 'true' || str === 'checked' || str === '1') ? 1 : 0;
 }
 
+// Status main: sejauh mana game sudah dimainkan. Terpisah dari status kepemilikan
+const PLAYABLE = 'Playable (60 FPS)';
+
+function cleanPlayStatus(val, type) {
+  if (cleanWatched(val)) return 'Completed';
+  const str = String(val ?? '').trim().toLowerCase();
+  if (['playing', 'installed', 'dimainkan', 'sedang dimainkan'].includes(str)) return 'Playing';
+  // Playable menilai kelancaran emulator dan port, jadi tidak berlaku untuk PC dan Mobile
+  if (str.startsWith('playable') && ['EMULATOR', 'RECOMP'].includes(type)) return PLAYABLE;
+  return '';
+}
+
 // Robust CSV Parser (RFC 4180 compliant)
 function parseCSV(text) {
   // Hapus UTF-8 BOM jika ada
@@ -145,6 +157,9 @@ const COLUMN_ALIASES = {
   size_gb: ['size pc (gb)', 'size pc(gb)', 'size (gb)', 'size', 'ukuran', 'ukuran (gb)', 'size pc'],
   rating: ['rating (imdb)', 'rating', 'skor', 'score', 'nilai', 'rating pribadi'],
   platform: ['platform pc', 'platform', 'platform / format', 'sumber'],
+  // Sebelum 'status', karena pencocokan kolom juga menerima sebagian kata
+  play_status: ['status main', 'play_status', 'play status', 'progres main'],
+  completed: ['status tamat', 'tamat', 'completed', 'sudah tamat', 'selesai tamat'],
   status: ['status', 'status kepemilikan', 'status kompatibilitas / main', 'kondisi'],
   price: ['harga & kalkulasi total (idr)', 'harga', 'price', 'harga (idr)', 'total idr', 'biaya'],
   console: ['konsol asal', 'console', 'konsol', 'base console'],
@@ -162,7 +177,6 @@ const COLUMN_ALIASES = {
   studio: ['studio', 'rumah produksi'],
   age_rating: ['klasifikasi usia', 'rating umur', 'age rating', 'sensor'],
   genre: ['genre', 'kategori genre', 'tag'],
-  completed: ['status tamat', 'tamat', 'completed', 'sudah tamat', 'selesai tamat'],
   artist: ['artis', 'artist', 'penyanyi', 'band', 'komposer', 'artis / band'],
   album: ['album', 'album & tahun rilis'],
   size_mb: ['ukuran file', 'size mb', 'size (mb)', 'size_mb'],
@@ -197,6 +211,7 @@ module.exports = {
   cleanText,
   cleanWatched,
   cleanCompleted: cleanWatched,
+  cleanPlayStatus,
   parseCSV,
   generateCSV,
   autoMapColumns

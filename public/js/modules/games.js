@@ -4,9 +4,9 @@
 
 Object.assign(app, {
   async renderGames(container) {
-    const { type, q, platform, status, completed, console: con, sortBy, sortOrder, page, limit } = this.state.games;
+    const { type, q, platform, status, playStatus, console: con, sortBy, sortOrder, page, limit } = this.state.games;
     const res = await api.get('/api/games', {
-      type, q, platform, status, completed, console: con, sort_by: sortBy, sort_order: sortOrder, page, limit
+      type, q, platform, status, play_status: playStatus, console: con, sort_by: sortBy, sort_order: sortOrder, page, limit
     });
 
     this.state.games.items = res.items;
@@ -24,8 +24,9 @@ Object.assign(app, {
 
     const defaultStatuses = ['Crack', 'Free', 'Free EGS', 'Free Ubisoft', 'Link EGS', 'Link Steam', 'Link Ubisoft', 'Purchase', 'Wishlist'];
     const allStatuses = Array.from(new Set([...defaultStatuses, ...(res.filter_options.statuses || [])])).sort();
-    const statusOpts = ['ALL', ...allStatuses].map(s => `<option value="${s}" ${status === s ? 'selected' : ''}>${s === 'ALL' ? 'Semua Status' : s}</option>`).join('');
-    const completedOpts = `<option value="ALL" ${!completed || completed === 'ALL' ? 'selected' : ''}>Status Tamat (Semua)</option><option value="1" ${completed === '1' ? 'selected' : ''}>Sudah Tamat</option><option value="0" ${completed === '0' ? 'selected' : ''}>Belum Tamat</option>`;
+    const statusOpts = ['ALL', ...allStatuses].map(s => `<option value="${escapeHtml(s)}" ${status === s ? 'selected' : ''}>${s === 'ALL' ? 'Semua Status' : escapeHtml(s)}</option>`).join('');
+    const playOpts = [['ALL', 'Semua Status Main'], ...PLAY_STATUSES.map(s => [s, s]), ['NONE', 'Belum diatur']]
+      .map(([val, label]) => `<option value="${val}" ${playStatus === val ? 'selected' : ''}>${label}</option>`).join('');
 
     const tableRows = res.items.map((g, idx) => {
       const rowNum = (page - 1) * limit + idx + 1;
@@ -45,7 +46,7 @@ Object.assign(app, {
         <button class="quick-check-btn ${isCompleted ? 'active' : ''}" onclick="app.toggleGameCompleted(${g.id})" title="${isCompleted ? 'Tandai belum tamat' : 'Tandai sudah tamat'}" aria-label="${isCompleted ? 'Sudah tamat' : 'Belum tamat'}">
           ${isCompleted ? getIcon('check', 'ui-icon', 14) : '<span class="quick-check-empty"></span>'}
         </button>
-      ` : (isCompleted ? `<span class="badge badge-success">${getIcon('check', 'ui-icon', 12)} Tamat</span>` : '<span class="badge badge-neutral">Belum</span>');
+      ` : (isCompleted ? getIcon('check', 'ui-icon', 14) : '-');
 
       return `
         <tr>
@@ -67,7 +68,7 @@ Object.assign(app, {
           <td class="num cell-nowrap">${escapeHtml(g.size_gb ? g.size_gb + ' GB' : '-')}</td>
           <td class="num cell-nowrap">${formatRating(g.rating)}</td>
           <td>
-            ${statusBadge}
+            <div class="badge-group">${statusBadge}${getPlayStatusBadge(g.play_status)}</div>
             ${priceText !== '-' ? `<div class="num cell-sub" style="font-weight:700;">${priceText}</div>` : ''}
           </td>
           <td class="td-center cell-nowrap">${g.download_url ? `<a href="${escapeHtml(g.download_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="Akses Halaman Download" style="display:inline-flex; align-items:center; gap:3px; text-decoration:none;">${getIcon('download', 'ui-icon', 12)} Unduh</a>` : '<span style="color:var(--text-muted); font-size:0.8rem;">-</span>'}</td>
@@ -93,7 +94,7 @@ Object.assign(app, {
                 <button class="quick-check-btn ${isCompleted ? 'active' : ''}" onclick="app.toggleGameCompleted(${g.id})" aria-label="${isCompleted ? 'Sudah tamat' : 'Belum tamat'}">
                   ${isCompleted ? getIcon('check', 'ui-icon', 14) : '<span class="quick-check-empty"></span>'}
                 </button>
-              ` : (isCompleted ? `<span class="badge badge-success">${getIcon('check', 'ui-icon', 12)}</span>` : '<span class="badge badge-neutral">-</span>')}
+              ` : ''}
             </div>
           </div>
           <div>
@@ -109,6 +110,7 @@ Object.assign(app, {
               ${g.platform ? `<span class="badge ${getPlatformBadgeClass(g.platform)}">${escapeHtml(g.platform)}</span>` : ''}
               ${g.console ? `<span class="badge badge-neutral">${escapeHtml(g.console)}</span>` : ''}
               ${g.status ? `<span class="badge ${getStatusBadgeClass(g.status)}">${escapeHtml(g.status)}</span>` : ''}
+              ${getPlayStatusBadge(g.play_status)}
             </div>
             <div class="num" style="font-weight:700;">
               ${canShowPrice && g.type === 'PC' && g.price > 0 ? formatRupiah(g.price) : ''}
@@ -139,7 +141,7 @@ Object.assign(app, {
 
       const priceText = canShowPrice && g.type === 'PC' && g.price > 0 ? formatRupiah(g.price) : (g.status || 'Tersedia');
       const adminActions = isAdmin ? `<div class="ps-actions" onclick="event.stopPropagation()"><button class="btn btn-secondary btn-sm" onclick="app.openEditGameModal(${g.id})" title="Edit">${getIcon('edit', 'ui-icon', 14)}</button><button class="btn btn-secondary btn-sm" onclick="app.confirmDeleteGame(${g.id}, '${escapeHtml(g.title)}')" title="Hapus">${getIcon('trash', 'ui-icon', 14)}</button></div>` : '';
-      const quickCompletedBtn = isAdmin ? `<button class="ps-heart-btn ${isCompleted ? 'active' : ''}" onclick="event.stopPropagation(); app.toggleGameCompleted(${g.id})" title="${isCompleted ? 'Tandai belum tamat' : 'Tandai sudah tamat'}">${isCompleted ? getIcon('check', 'ui-icon', 14) : '<span class="quick-check-empty"></span>'}</button>` : (isCompleted ? '<span class="badge badge-success" style="backdrop-filter:blur(4px); box-shadow:0 2px 6px rgba(0,0,0,0.4);">Tamat</span>' : '');
+      const quickCompletedBtn = isAdmin ? `<button class="ps-heart-btn ${isCompleted ? 'active' : ''}" onclick="event.stopPropagation(); app.toggleGameCompleted(${g.id})" title="${isCompleted ? 'Tandai belum tamat' : 'Tandai sudah tamat'}">${isCompleted ? getIcon('check', 'ui-icon', 14) : '<span class="quick-check-empty"></span>'}</button>` : '';
 
       return `
         <article class="ps-card" onclick="app.openMediaDetail('games', ${g.id})" tabindex="0" onkeydown="if(event.key==='Enter')app.openMediaDetail('games', ${g.id})">
@@ -166,9 +168,10 @@ Object.assign(app, {
               </div>
             </div>
             <div class="ps-card-footer">
-              <div>
-                <span class="badge ${getStatusBadgeClass(g.status)}">${escapeHtml(g.status || 'Playable')}</span>
-                ${canShowPrice && g.type === 'PC' && g.price > 0 ? `<span class="num card-media-extra" style="margin-left:6px; font-weight:700;">${priceText}</span>` : ''}
+              <div class="badge-group">
+                ${g.status ? `<span class="badge ${getStatusBadgeClass(g.status)}">${escapeHtml(g.status)}</span>` : ''}
+                ${getPlayStatusBadge(g.play_status)}
+                ${canShowPrice && g.type === 'PC' && g.price > 0 ? `<span class="num card-media-extra" style=" font-weight:700;">${priceText}</span>` : ''}
               </div>
               ${adminActions}
             </div>
@@ -186,7 +189,7 @@ Object.assign(app, {
             <div class="toolbar-filters-row">
               <select class="filter-select" id="filter-game-platform" onchange="app.setGamePlatform(this.value)">${platformOpts}</select>
               <select class="filter-select" id="filter-game-status" onchange="app.setGameStatus(this.value)">${statusOpts}</select>
-              <select class="filter-select" id="filter-game-completed" onchange="app.setGameCompletedFilter(this.value)">${completedOpts}</select>
+              <select class="filter-select" id="filter-game-play" onchange="app.setGamePlayFilter(this.value)" aria-label="Filter status main">${playOpts}</select>
             </div>
           </div>
           <div class="toolbar-right">
@@ -263,7 +266,7 @@ Object.assign(app, {
   setGameType(type) { this.state.games.type = type; this.state.games.page = 1; this.renderGames(document.getElementById('view-container')); },
   setGamePlatform(platform) { this.state.games.platform = platform; this.state.games.page = 1; this.renderGames(document.getElementById('view-container')); },
   setGameStatus(status) { this.state.games.status = status; this.state.games.page = 1; this.renderGames(document.getElementById('view-container')); },
-  setGameCompletedFilter(val) { this.state.games.completed = val; this.state.games.page = 1; this.renderGames(document.getElementById('view-container')); },
+  setGamePlayFilter(val) { this.state.games.playStatus = val; this.state.games.page = 1; this.renderGames(document.getElementById('view-container')); },
 
   async toggleGameCompleted(id) {
     try {
@@ -286,7 +289,7 @@ Object.assign(app, {
     const g = item || {
       type: 'PC', title: '', year: '', release_date: '', genre: '', publisher: '', developer: '',
       size_gb: '', rating: '', status: 'Purchase', platform: 'Steam', price: 0,
-      console: '', emulator: '', port_developer: '', port_version: '', enhancements: '', cover_url: '', completed: 0
+      console: '', emulator: '', port_developer: '', port_version: '', enhancements: '', cover_url: '', play_status: ''
     };
 
     let customStatuses = ['Crack', 'Free', 'Free EGS', 'Free Ubisoft', 'Link EGS', 'Link Steam', 'Link Ubisoft', 'Purchase', 'Wishlist'];
@@ -298,6 +301,9 @@ Object.assign(app, {
       if (Array.isArray(plRes) && plRes.length) customPlatforms = Array.from(new Set([...plRes.filter(x => !x.category || x.category === 'Game Platform').map(x => x.name), ...customPlatforms]));
       if (Array.isArray(gnRes) && gnRes.length) customGenres = gnRes;
     } catch (_) {}
+
+    // Status lama yang tidak terdaftar tetap jadi pilihan, supaya tidak terganti saat menyimpan hal lain
+    const statusChoices = customStatuses.includes(g.status) ? customStatuses : [g.status || '', ...customStatuses];
 
     const modalId = 'modal-game-form';
     this.createModal(modalId, isEdit ? 'Edit Game' : 'Tambah Game Baru', `
@@ -326,9 +332,22 @@ Object.assign(app, {
             <input type="text" class="form-input" name="release_date" value="${escapeHtml(g.release_date || (g.year ? String(g.year) : ''))}" placeholder="2020-12-10 atau 2020">
           </div>
           <div class="form-group">
+            <label class="form-label">Link Download / Halaman Akses Game</label>
+            <input type="url" class="form-input" name="download_url" value="${escapeHtml(g.download_url || '')}" placeholder="https://store.steampowered.com/app/... atau tautan unduh">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
             <label class="form-label">Status Kepemilikan</label>
             <select class="form-select" name="status">
-              ${customStatuses.map(s => `<option value="${s}" ${g.status === s || (!customStatuses.includes(g.status) && s === 'Purchase') ? 'selected' : ''}>${s}</option>`).join('')}
+              ${statusChoices.map(s => `<option value="${escapeHtml(s)}" ${(g.status || '') === s ? 'selected' : ''}>${escapeHtml(s || 'Belum diisi')}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status Main</label>
+            <select class="form-select" name="play_status">
+              ${this.renderPlayStatusOptions(g.type, g.play_status || '')}
             </select>
           </div>
         </div>
@@ -416,22 +435,6 @@ Object.assign(app, {
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Link Download / Halaman Akses Game</label>
-            <input type="url" class="form-input" name="download_url" value="${escapeHtml(g.download_url || '')}" placeholder="https://store.steampowered.com/app/... atau tautan unduh">
-          </div>
-          <div class="form-group" style="display:flex; flex-direction:column; justify-content:flex-end;">
-            <label class="form-checkbox-card">
-              <input type="checkbox" id="game-completed" name="completed" ${g.completed === 1 ? 'checked' : ''}>
-              <div class="form-checkbox-label">
-                <strong>Sudah Tamat (Completed)</strong>
-                <span>Tandai riwayat selesai bermain</span>
-              </div>
-            </label>
-          </div>
-        </div>
-
         <div class="modal-actions-footer">
           <button type="button" class="btn btn-secondary" onclick="app.closeModal('${modalId}')">Batal</button>
           <button type="submit" class="btn btn-primary">${isEdit ? 'Simpan Perubahan' : 'Tambah Game'}</button>
@@ -441,11 +444,19 @@ Object.assign(app, {
   },
 
   toggleGameModalFields(type) {
+    // Pilihan Playable hanya ada untuk emulator dan recomp
+    const play = document.querySelector('#form-game [name="play_status"]');
+    if (play) play.innerHTML = this.renderPlayStatusOptions(type, play.value);
     const setDisplay = (id, d) => { const el = document.getElementById(id); if (el) el.style.display = d; };
     setDisplay('field-group-pc', type === 'PC' ? 'grid' : 'none');
     setDisplay('field-group-emu', type === 'EMULATOR' ? 'grid' : 'none');
     setDisplay('field-group-recomp', type === 'RECOMP' ? 'block' : 'none');
     setDisplay('field-group-mobile', type === 'MOBILE' ? 'grid' : 'none');
+  },
+
+  renderPlayStatusOptions(type, current) {
+    const choices = PLAY_STATUSES.filter(s => s !== 'Playable (60 FPS)' || type === 'EMULATOR' || type === 'RECOMP');
+    return ['', ...choices].map(s => `<option value="${s}" ${current === s ? 'selected' : ''}>${s || 'Belum diatur'}</option>`).join('');
   },
 
   async handleGameSubmit(e, id) {
@@ -457,6 +468,9 @@ Object.assign(app, {
     if (gameType === 'MOBILE') {
       gamePlatform = form.platform_mobile?.value || 'Android / iOS';
       gamePrice = form.price_mobile?.value || 0;
+    } else if (gameType !== 'PC') {
+      // Emulator dan recomp tidak punya isian platform. Jangan kirim pilihan PC yang tersembunyi
+      gamePlatform = undefined;
     }
 
     const releaseVal = form.release_date?.value?.trim() || '';
@@ -469,7 +483,7 @@ Object.assign(app, {
       rating: form.rating.value, status: form.status.value, platform: gamePlatform, price: gamePrice,
       console: form.console?.value || '', emulator: form.emulator?.value || '',
       port_developer: form.port_developer?.value || '', port_version: form.port_version?.value || '',
-      enhancements: form.enhancements?.value || '', completed: form.completed?.checked ? 1 : 0,
+      enhancements: form.enhancements?.value || '', play_status: form.play_status.value,
       download_url: form.download_url?.value?.trim() || ''
     };
 

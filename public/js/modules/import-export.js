@@ -130,7 +130,7 @@ Object.assign(app, {
       : (previewData.format === 'json' ? '<span class="io-file-badge font-mono">JSON</span>' : '<span class="io-file-badge font-mono">CSV</span>');
 
     const targetFields = ({
-      games: [{ key: 'title', label: 'Judul Game' }, { key: 'type', label: 'Tipe' }, { key: 'year', label: 'Tahun Rilis' }, { key: 'genre', label: 'Genre' }, { key: 'developer', label: 'Pengembang' }, { key: 'publisher', label: 'Penerbit' }, { key: 'platform', label: 'Platform' }, { key: 'price', label: 'Harga' }, { key: 'rating', label: 'Rating' }, { key: 'status', label: 'Status' }],
+      games: [{ key: 'title', label: 'Judul Game' }, { key: 'type', label: 'Tipe' }, { key: 'year', label: 'Tahun Rilis' }, { key: 'genre', label: 'Genre' }, { key: 'developer', label: 'Pengembang' }, { key: 'publisher', label: 'Penerbit' }, { key: 'platform', label: 'Platform' }, { key: 'price', label: 'Harga' }, { key: 'rating', label: 'Rating' }, { key: 'status', label: 'Status Kepemilikan' }, { key: 'play_status', label: 'Status Main' }],
       cinema: [{ key: 'title', label: 'Judul Tayangan' }, { key: 'type', label: 'Tipe' }, { key: 'year', label: 'Tahun Rilis' }, { key: 'genre', label: 'Genre' }, { key: 'director', label: 'Sutradara' }, { key: 'studio', label: 'Studio' }, { key: 'rating', label: 'Rating' }, { key: 'watched', label: 'Ditonton' }],
       music: [{ key: 'title', label: 'Judul Trek' }, { key: 'artist', label: 'Artis' }, { key: 'album', label: 'Album' }, { key: 'year', label: 'Tahun' }, { key: 'genre', label: 'Genre' }, { key: 'platform', label: 'Platform' }, { key: 'rating', label: 'Rating' }, { key: 'is_favorite', label: 'Favorit' }],
       web: [{ key: 'title', label: 'Judul Web / Nama Aplikasi' }, { key: 'url', label: 'URL Website' }, { key: 'category', label: 'Kategori' }, { key: 'description', label: 'Deskripsi' }, { key: 'icon_url', label: 'URL Ikon / Favicon' }, { key: 'bg_color', label: 'Warna Aksen' }, { key: 'is_pinned', label: 'Disematkan (1/0)' }]
@@ -142,7 +142,7 @@ Object.assign(app, {
         <td>
           <select class="form-select mapping-select" data-key="${f.key}" style="padding:6px 10px; font-size:0.85rem;">
             <option value="">(Abaikan)</option>
-            ${previewData.headers.map(h => `<option value="${escapeHtml(h)}" ${h === previewData.suggested_mapping[f.key] ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('')}
+            ${previewData.headers.map(h => `<option value="${escapeHtml(h)}" ${h === (previewData.suggested_mapping[f.key] || (f.key === 'play_status' && previewData.suggested_mapping.completed)) ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('')}
           </select>
         </td>
       </tr>

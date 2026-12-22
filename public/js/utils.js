@@ -202,6 +202,14 @@ function getStatusBadgeClass(status) {
   return 'badge-neutral';
 }
 
+// Status main game, terpisah dari status kepemilikan. Playable hanya untuk emulator dan recomp
+const PLAY_STATUSES = ['Playing', 'Playable (60 FPS)', 'Completed'];
+
+function getPlayStatusBadge(playStatus) {
+  const cls = { 'Playing': 'badge-warning', 'Playable (60 FPS)': 'badge-info', 'Completed': 'badge-success' }[playStatus];
+  return cls ? `<span class="badge ${cls}">${playStatus}</span>` : '';
+}
+
 function getCinemaTypeBadgeClass(type) {
   if (!type) return 'badge-neutral';
   const t = type.toUpperCase();

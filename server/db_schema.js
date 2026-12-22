@@ -86,6 +86,18 @@ function setupExtendedSchema(database) {
   if (!gameCols.includes('completed')) database.exec("ALTER TABLE games ADD COLUMN completed INTEGER NOT NULL DEFAULT 0");
   if (!gameCols.includes('download_url')) database.exec("ALTER TABLE games ADD COLUMN download_url TEXT DEFAULT ''");
 
+  if (!gameCols.includes('play_status')) {
+    // Hanya sekali, saat kolomnya dibuat: ambil dari tanda tamat dan catatan versi lama
+    database.exec(`
+      ALTER TABLE games ADD COLUMN play_status TEXT NOT NULL DEFAULT '';
+      UPDATE games SET play_status = 'Completed' WHERE completed = 1;
+      UPDATE games SET play_status = 'Playable (60 FPS)'
+        WHERE completed = 0 AND type IN ('EMULATOR', 'RECOMP') AND enhancements = 'Playable (60 FPS)';
+    `);
+  }
+
+  migrateLegacyGameStatuses(database);
+
   // Migrasi kolom tambahan tabel cinema
   const cinemaCols = database.prepare('PRAGMA table_info(cinema)').all().map(c => c.name);
   if (!cinemaCols.includes('duration_mins')) database.exec("ALTER TABLE cinema ADD COLUMN duration_mins INTEGER DEFAULT NULL");
@@ -126,6 +138,24 @@ function setupExtendedSchema(database) {
   }
 
   seedExtendedData(database);
+}
+
+// Dijalankan setiap server menyala, jadi hanya menyentuh empat status bawaan versi awal.
+// Kalau pemilik mendaftarkan sendiri salah satu nama itu, statusnya adalah pilihannya dan dibiarkan.
+function migrateLegacyGameStatuses(database) {
+  const isRegistered = database.prepare('SELECT 1 FROM ownership_statuses WHERE name = ?');
+  const legacy = [
+    { old: 'Completed', status: 'Purchase', play: 'Completed' },
+    { old: 'Playable (60 FPS)', status: 'Purchase', play: 'Playable (60 FPS)' },
+    { old: 'Playable', status: 'Free', play: '' },
+    { old: 'Installed', status: 'Free', play: 'Playing' }
+  ];
+  for (const { old, status, play } of legacy) {
+    if (isRegistered.get(old)) continue;
+    if (play) database.prepare("UPDATE games SET play_status = ? WHERE status = ? AND play_status = ''").run(play, old);
+    if (play === 'Completed') database.prepare('UPDATE games SET completed = 1 WHERE status = ?').run(old);
+    database.prepare('UPDATE games SET status = ? WHERE status = ?').run(status, old);
+  }
 }
 
 // Sampai v0.6.1 aplikasi membuat empat akun contoh dengan sandi yang tertulis di kode publik.

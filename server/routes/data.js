@@ -16,6 +16,7 @@ const {
   cleanText,
   cleanWatched,
   cleanCompleted,
+  cleanPlayStatus,
   parseCSV,
   generateCSV,
   autoMapColumns
@@ -184,8 +185,8 @@ router.post('/import-execute', requireAuth, (req, res) => {
         INSERT INTO games (
           type, title, year, release_date, genre, publisher, developer, size_gb, rating, status,
           platform, price, console, emulator, rom_format, port_year,
-          port_developer, port_version, enhancements, cover_url, completed
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          port_developer, port_version, enhancements, cover_url, completed, play_status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `);
 
       for (const row of rows) {
@@ -197,6 +198,8 @@ router.post('/import-execute', requireAuth, (req, res) => {
 
         const typeVal = (sub_type || row[mapping.type] || 'PC').toUpperCase();
         const safeType = ['PC', 'EMULATOR', 'RECOMP', 'MOBILE'].includes(typeVal) ? typeVal : 'PC';
+        const playStatus = cleanPlayStatus(row[mapping.play_status], safeType)
+          || (cleanCompleted(row[mapping.completed]) ? 'Completed' : '');
 
         stmt.run(
           safeType,
@@ -219,7 +222,8 @@ router.post('/import-execute', requireAuth, (req, res) => {
           cleanText(row[mapping.port_version]),
           cleanText(row[mapping.enhancements]),
           cleanText(row[mapping.cover_url]),
-          cleanCompleted(row[mapping.completed])
+          playStatus === 'Completed' ? 1 : 0,
+          playStatus
         );
         successCount++;
       }
@@ -390,7 +394,8 @@ router.get('/export', requireAuth, (req, res) => {
       { key: 'port_version', label: 'Port Version' },
       { key: 'enhancements', label: 'Fitur Tambahan' },
       { key: 'cover_url', label: 'URL Cover' },
-      { key: 'completed', label: 'Tamat (1/0)' }
+      { key: 'completed', label: 'Tamat (1/0)' },
+      { key: 'play_status', label: 'Status Main' }
     ];
   } else if (targetModule === 'cinema') {
     let sql = 'SELECT * FROM cinema';

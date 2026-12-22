@@ -704,7 +704,7 @@ Object.assign(app, {
                 <div class="sheet-item-icon-box">${getIcon('shield', 'ui-icon', 18)}</div>
                 <div class="sheet-item-text">
                   <span class="sheet-item-title">Status Koleksi</span>
-                  <span class="sheet-item-sub">Tamat, backlog, dll</span>
+                  <span class="sheet-item-sub">Purchase, Free, Wishlist</span>
                 </div>
               </div>
             </div>

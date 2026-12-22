@@ -8,7 +8,7 @@ const app = {
     currentTab: 'landing',
     theme: 'dark',
     publicConfig: { app_name: 'SaumaBox', public_sharing_enabled: true, public_games_enabled: true, public_cinema_enabled: true, public_music_enabled: true, public_show_prices: true, public_show_ratings: true },
-    games: { items: [], type: 'ALL', completed: 'ALL', q: '', platform: 'ALL', status: 'ALL', console: 'ALL', sortBy: 'id', sortOrder: 'desc', page: 1, limit: 10, totalPages: 1, totalPrice: 0, filterOptions: {}, viewMode: localStorage.getItem('saumabox_view_games') || 'grid' },
+    games: { items: [], type: 'ALL', playStatus: 'ALL', q: '', platform: 'ALL', status: 'ALL', console: 'ALL', sortBy: 'id', sortOrder: 'desc', page: 1, limit: 10, totalPages: 1, totalPrice: 0, filterOptions: {}, viewMode: localStorage.getItem('saumabox_view_games') || 'grid' },
     cinema: { items: [], type: 'ALL', watched: 'ALL', genre: 'ALL', q: '', sortBy: 'id', sortOrder: 'desc', page: 1, limit: 10, totalPages: 1, filterOptions: {}, viewMode: localStorage.getItem('saumabox_view_cinema') || 'grid' },
     music: { items: [], subTab: 'all', platform: 'ALL', genre: 'ALL', favorite: 'ALL', q: '', sortBy: 'id', sortOrder: 'desc', page: 1, limit: 10, totalPages: 1, filterOptions: {}, viewMode: localStorage.getItem('saumabox_view_music') || 'grid' },
     web: { q: '', category: 'Semua' },
