@@ -128,6 +128,21 @@ function setupExtendedSchema(database) {
   seedExtendedData(database);
 }
 
+// Sampai v0.6.1 aplikasi membuat empat akun contoh dengan sandi yang tertulis di kode publik.
+// Akun yang sandinya sudah diganti berarti dipakai pemiliknya, jadi dibiarkan.
+function disableLegacySampleUsers(database) {
+  const { verifyPassword } = require('./auth');
+  const samples = database.prepare(`
+    SELECT id, password_hash FROM users
+    WHERE status = 'active' AND username IN ('editor_game', 'editor_cinema', 'moderator1', 'member_rizki')
+  `).all();
+  for (const user of samples) {
+    if (!verifyPassword('editor123', user.password_hash)) continue;
+    database.prepare("UPDATE users SET status = 'disabled' WHERE id = ?").run(user.id);
+    database.prepare('DELETE FROM sessions WHERE user_id = ?').run(user.id);
+  }
+}
+
 function seedExtendedData(database) {
   // 1. Seed Genres
   const genreCount = database.prepare('SELECT COUNT(*) as c FROM genres').get().c;
@@ -204,17 +219,8 @@ function seedExtendedData(database) {
     insertReport.run('cinema', 1, 'Andi_Film', 'Tahun Rilis Keliru', 'Film 22 Menit tayang perdana tahun 2018 sudah diperbaiki.', 'resolved');
   }
 
-  // 6. Seed Sample Users jika belum ada member tambahan
-  const userCount = database.prepare('SELECT COUNT(*) as c FROM users').get().c;
-  if (userCount <= 1) {
-    const { hashPassword } = require('./auth');
-    const hash = hashPassword('editor123');
-    const insertUser = database.prepare('INSERT OR IGNORE INTO users (username, password_hash, display_name, role, status, email) VALUES (?, ?, ?, ?, ?, ?)');
-    insertUser.run('editor_game', hash, 'Editor Game', 'editor_game', 'active', 'game.editor@saumabox.local');
-    insertUser.run('editor_cinema', hash, 'Editor Cinema', 'editor_cinema', 'active', 'cinema.editor@saumabox.local');
-    insertUser.run('moderator1', hash, 'Staff Moderator', 'moderator', 'active', 'mod@saumabox.local');
-    insertUser.run('member_rizki', hash, 'Rizki Pratama', 'member', 'active', 'rizki@example.com');
-  }
+  // 6. Nonaktifkan akun contoh dari versi lama
+  disableLegacySampleUsers(database);
 
   // 7. Seed Web Bookmarks (Katalog Web & Bookmark Aplikasi)
   const bookmarkCount = database.prepare('SELECT COUNT(*) as c FROM web_bookmarks').get().c;

@@ -94,14 +94,53 @@ pm2 startup
 
 ---
 
-## Akun Bawaan
+## Akun Admin Pertama
 
-Saat database pertama kali dibuat, sistem menyediakan akun administrator awal:
+SaumaBox tidak punya akun atau kata sandi bawaan. Saat dibuka pertama kali dengan database kosong, muncul formulir untuk membuat akun admin. Buat akun itu segera setelah pemasangan, karena siapa pun yang lebih dulu membuka halamannya bisa mengisi formulir tersebut.
 
-- **Username**: `admin`
-- **Password**: `admin123`
+Akun contoh dari v0.6.1 ke bawah dinonaktifkan otomatis, kecuali kata sandinya sudah diganti.
 
-Ganti kata sandi ini melalui menu pengaturan profil setelah login pertama kali.
+### Tidak bisa masuk
+
+Instalasi dari v0.6.1 ke bawah membawa database berisi akun lain, sehingga formulir admin tidak muncul. Jalankan perintah ini di server, dengan `admin` diganti username pilihan Anda:
+
+```bash
+docker exec saumabox node server/reset-admin.js admin
+```
+
+Tanpa Docker:
+
+```bash
+node server/reset-admin.js admin
+```
+
+Perintah itu menampilkan kata sandi baru dan menonaktifkan semua akun lain. Koleksi tidak berubah. Kalau Anda memakai `DATA_DIR` atau `DB_PATH`, sertakan nilai yang sama saat menjalankannya.
+
+---
+
+## Memperbarui Instalasi Git dari v0.6.1 ke Bawah
+
+Bagian ini hanya untuk instalasi hasil `git clone`. Docker, CasaOS, dan ZimaOS tidak terdampak.
+
+Database tidak lagi disimpan di repo. Untuk pembaruan yang satu ini, **jangan memakai tombol pembaruan di aplikasi atau langsung `git pull`**, karena databasenya bisa terhapus. Hentikan server dulu, lalu jalankan satu per satu:
+
+```bash
+cp -R data ../saumabox-data-cadangan
+```
+
+```bash
+git checkout -- data
+```
+
+```bash
+git pull origin main
+```
+
+```bash
+cp -R ../saumabox-data-cadangan/. data/
+```
+
+Nyalakan server lagi, pastikan koleksi Anda lengkap, baru hapus folder cadangannya. Pembaruan berikutnya kembali seperti biasa.
 
 ---
 

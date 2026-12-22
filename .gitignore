@@ -1,9 +1,10 @@
 # Dependency directories
 node_modules/
 
-# SQLite runtime temporary lock files (WAL / SHM)
-data/*.sqlite-shm
-data/*.sqlite-wal
+# Database dan berkas impor milik pengguna. Jangan pernah ikut repo atau paket rilis
+data/*.sqlite*
+data/uploads/*
+!data/uploads/.gitkeep
 
 # Backups snapshots
 data/backups/*

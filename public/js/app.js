@@ -26,7 +26,12 @@ const app = {
 
     try {
       const setupCheck = await api.get('/api/auth/setup-status');
-      if (setupCheck.needsSetup) return this.openSetupModal();
+      if (setupCheck.needsSetup) {
+        // Beranda tetap digambar, supaya halaman tidak macet di "Memuat" saat formulir ditutup
+        this.state.needsSetup = true;
+        await this.navigate('landing');
+        return this.openSetupModal();
+      }
 
       const [authRes, configRes] = await Promise.all([
         api.get('/api/auth/me'),

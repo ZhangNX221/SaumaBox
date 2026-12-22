@@ -64,6 +64,7 @@ Object.assign(app, {
             <span>Aktifkan Halaman Publik (Read-Only)</span>
           </label>
         </div>
+        <p class="login-error" id="setup-error" role="alert" hidden></p>
         <button type="submit" class="btn btn-primary" style="width:100%;">Selesaikan Setup & Masuk</button>
       </form>
     `);
@@ -84,16 +85,24 @@ Object.assign(app, {
       const res = await api.post('/api/auth/setup', body);
       api.setToken(res.token);
       this.state.user = res.user;
+      this.state.needsSetup = false;
+      this.state.publicConfig = await api.get('/api/settings/public-config').catch(() => this.state.publicConfig);
+      this.applyBrandAndPublicConfig();
       this.closeModal('modal-setup');
       showToast('Setup awal berhasil. Selamat datang!', 'success');
       this.navigate('dashboard');
     } catch (err) {
-      showToast(err.message, 'error');
+      // showToast hanya masuk ke daftar notifikasi, jadi galat ditampilkan di formulir
+      const errorEl = document.getElementById('setup-error');
+      if (!errorEl) return showToast(err.message, 'error');
+      errorEl.textContent = err.message;
+      errorEl.hidden = false;
     }
   },
 
   // Login Modal (Modern, Informatif, & Minimalis)
   openLoginModal() {
+    if (this.state.needsSetup) return this.openSetupModal();
     this.createModal('modal-login', 'Masuk sebagai admin', `
       <div class="login-modal-wrapper">
         <p class="login-modal-desc">Admin bisa menambah, mengubah, dan menghapus isi katalog serta pengaturannya.</p>

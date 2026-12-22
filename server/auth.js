@@ -49,7 +49,7 @@ function getUserFromToken(token) {
     SELECT u.id, u.username, u.display_name, u.role, u.email, u.avatar_url, s.token, s.expires_at
     FROM sessions s
     JOIN users u ON u.id = s.user_id
-    WHERE s.token = ? AND s.expires_at > ?
+    WHERE s.token = ? AND s.expires_at > ? AND u.status = 'active'
   `);
   const user = stmt.get(token, now);
   return user || null;

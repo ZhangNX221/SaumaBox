@@ -31,10 +31,15 @@ const avatarUpload = multer({
   }
 });
 
+// Akun nonaktif (misalnya akun contoh versi lama) tidak dihitung sebagai pemilik
+function countActiveUsers(db) {
+  return db.prepare("SELECT COUNT(*) as count FROM users WHERE status = 'active'").get().count;
+}
+
 // Cek apakah sistem butuh initial setup (belum ada admin)
 router.get('/setup-status', (req, res) => {
   const db = getDb();
-  const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get().count;
+  const userCount = countActiveUsers(db);
   const appNameRow = db.prepare("SELECT value FROM app_settings WHERE key = 'app_name'").get();
   res.json({
     needsSetup: userCount === 0,
@@ -45,17 +50,21 @@ router.get('/setup-status', (req, res) => {
 // Setup akun admin pertama kali
 router.post('/setup', (req, res) => {
   const db = getDb();
-  const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get().count;
+  const userCount = countActiveUsers(db);
   if (userCount > 0) {
     return res.status(400).json({ error: 'Setup sudah pernah dilakukan. Silakan gunakan halaman login.' });
   }
 
   const { username, password, displayName, catalogName, enablePublic } = req.body;
-  if (!username || !password) {
+  if (!username || !username.trim() || !password) {
     return res.status(400).json({ error: 'Username dan password wajib diisi.' });
   }
   if (password.length < 6) {
     return res.status(400).json({ error: 'Password minimal 6 karakter.' });
+  }
+
+  if (db.prepare('SELECT id FROM users WHERE LOWER(username) = LOWER(?)').get(username.trim())) {
+    return res.status(400).json({ error: `Username "${username.trim()}" sudah terpakai. Pilih nama lain.` });
   }
 
   const pwdHash = hashPassword(password);
@@ -99,7 +108,7 @@ router.post('/login', (req, res) => {
 
   const db = getDb();
   const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username.trim());
-  if (!user || !verifyPassword(password, user.password_hash)) {
+  if (!user || user.status !== 'active' || !verifyPassword(password, user.password_hash)) {
     return res.status(401).json({ error: 'Username atau password salah.' });
   }
 
