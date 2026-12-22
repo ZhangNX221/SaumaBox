@@ -35,7 +35,7 @@ Layout, tema gelap, dan warna sudah ditetapkan pemilik. Jangan diubah tanpa dimi
 | `--accent-tint` / `--accent-tint-strong` | emas 12% / 20% | Posisi aktif |
 | `--accent-inverse` | `#090a0f` | Teks di atas emas |
 
-Warna badge memakai pasangan `--badge-*-bg` dan `--badge-*-text`. Pemilihannya lewat `getPlatformBadgeClass`, `getStatusBadgeClass`, dan `getCinemaTypeBadgeClass` di [utils.js](public/js/utils.js), jadi jangan menulis warna badge langsung di modul.
+Warna badge memakai pasangan `--badge-*-bg` dan `--badge-*-text`. Pemilihannya lewat `getPlatformBadgeClass`, `getStatusBadgeClass`, `getPlayStatusBadge`, dan `getCinemaTypeBadgeClass` di [utils.js](public/js/utils.js), jadi jangan menulis warna badge langsung di modul.
 
 ### Bentuk, jarak, dan lapisan
 

@@ -29,10 +29,10 @@ Disusun 23 Desember 2026 dari pembacaan kode v0.6.1 ditambah perubahan sampai ta
   - `/stats` untuk pengunjung tidak lagi memuat riwayat aktivitas. Seluruh `/api/taxonomy` perlu login.
   - Berkas: `server/publicAccess.js`, `server/routes/{games,cinema,music,web,settings,taxonomy}.js`, `public/js/modules/games.js`
   - Batasan: berkas gambar poster tetap bisa dibuka oleh orang yang tahu alamatnya.
-- [ ] **0.6 Jangan menimpa status game** (*diuji*)
-  - Masalah: status buatan sendiri dan status kosong berubah menjadi `Purchase` setiap server dinyalakan ulang.
-  - Berkas: `server/db.js` (migrasi status)
-  - Selesai bila: game berstatus "Hadiah" tetap "Hadiah" setelah dua kali dinyalakan ulang.
+- [x] **0.6 Jangan menimpa status game** (23 Desember 2026)
+  - Migrasi hanya menyentuh empat status bawaan versi awal, itu pun bila namanya tidak terdaftar di menu Status. Status lain dan status kosong dibiarkan.
+  - Formulir edit tidak lagi mengganti status kosong atau tidak terdaftar menjadi `Purchase`.
+  - Berkas: `server/db.js`, `server/db_schema.js`, `public/js/modules/games.js`
 
 ## P1: Fungsi yang keliru
 

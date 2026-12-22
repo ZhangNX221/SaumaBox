@@ -34,6 +34,7 @@ Status: **Ada** = berjalan di kode. **Sebagian** = ada batasan yang ditulis di s
 | Fitur | Status | Catatan |
 |---|---|---|
 | Game: PC, Emulator, Recomp, Mobile | Ada | Isian berbeda per jenis; tanda tamat bisa diubah langsung dari daftar |
+| Status Main game | Ada | `Playing`, `Playable (60 FPS)` khusus emulator dan recomp, dan `Completed`. Satu pilihan per game, terpisah dari status kepemilikan |
 | Sinema: Film, Serial, Anime | Ada | Tanda sudah ditonton bisa diubah langsung dari daftar |
 | Musik: semua, per album, per artis | Ada | Tanda favorit bisa diubah langsung dari daftar |
 | Katalog web | Ada | Kisi peluncur aplikasi, kategori, sematan, dan favicon otomatis |
@@ -65,7 +66,7 @@ Status: **Ada** = berjalan di kode. **Sebagian** = ada batasan yang ditulis di s
 | Penyiapan admin pertama | Ada | Muncul bila tidak ada akun aktif. Akses bisa dipulihkan lewat `server/reset-admin.js` |
 | Sakelar akses publik | Ada | Ditegakkan di server. Berkas gambar poster tetap terbuka bagi yang tahu alamatnya |
 | Nama aplikasi, logo, dan banner | Ada | Pengaturan › Tampilan |
-| Kelola genre, platform, status | Sebagian | Status buatan sendiri pada game kembali menjadi `Purchase` saat server dinyalakan ulang |
+| Kelola genre, platform, status | Sebagian | Platform dan status bawaan yang dihapus muncul lagi saat server dinyalakan ulang |
 | Pembaruan dari dalam aplikasi | Ada | Mengambil kode dari branch `main` |
 | Dipasang sebagai PWA | Sebagian | Berkas statis yang pernah dibuka tersimpan; data tetap perlu server |
 

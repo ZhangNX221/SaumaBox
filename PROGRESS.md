@@ -1,6 +1,6 @@
 # Progres SaumaBox
 
-Rangkuman pekerjaan redesain antarmuka dan rilis sesudahnya sampai **v0.6.2**. v0.6.0 dikerjakan 9 Desember 2026, v0.6.1 pada 22 Desember, dan v0.6.2 pada 23 Desember 2026.
+Rangkuman pekerjaan redesain antarmuka dan rilis sesudahnya sampai **v0.6.3**. v0.6.0 dikerjakan 9 Desember 2026, v0.6.1 pada 22 Desember, serta v0.6.2 dan v0.6.3 pada 23 Desember 2026.
 
 ## Ringkasan status
 
@@ -11,6 +11,7 @@ Rangkuman pekerjaan redesain antarmuka dan rilis sesudahnya sampai **v0.6.2**. v
 | Rilis [v0.6.0](https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.6.0) dengan aset `saumabox.tar.gz` | Selesai |
 | Perbaikan [v0.6.1](https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.6.1) (bagian 6) | Selesai, dirilis |
 | Rilis [v0.6.2](https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.6.2) (keamanan dan database keluar dari git) | Selesai, dirilis 23 Desember 2026 |
+| Rilis [v0.6.3](https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.6.3) (Status Main dan perbaikan status) | Selesai, dirilis 23 Desember 2026 |
 | Instalasi Docker baru dari paket v0.6.2 | Dicoba: penyiapan admin, login, dan `reset-admin.js` berjalan. ZIP poster gagal (TASK 1.5) |
 
 ## 1. Permintaan dan pilihan
@@ -85,6 +86,10 @@ Cek: tabel dan kartu Game, Cinema, dan Musik tanpa login, serta modal detail gam
 **Database keluar dari git** (23 Desember 2026): database dan berkas Excel hasil impor tidak dilacak lagi, dan ada `server/reset-admin.js`. Simulasi `git pull` pada instalasi lama: ditolak bila database sudah berubah, dan **menghapus database** bila belum berubah. Karena itu langkah khusus ditulis di README dan wajib masuk catatan rilis.
 
 **Akses publik dan kunci API** (23 Desember 2026): pembatasan pengunjung sekarang ditegakkan di server. Diuji lewat API untuk tiap katalog, harga, dan sakelar utama, sebagai pengunjung dan admin. Di browser desktop dicek tampilan pengunjung dengan Cinema dan harga ditutup, 10 halaman admin, dan sesi yang kedaluwarsa. Belum dicek di ponsel dan Docker.
+
+**Status game** (23 Desember 2026, dirilis di v0.6.3): status buatan sendiri dan status kosong tidak lagi berubah menjadi `Purchase`, baik saat server menyala maupun saat game diedit. Diuji dengan dua kali nyala ulang pada salinan database dan database kosong, serta formulir edit di browser desktop.
+
+**Status Main** (23 Desember 2026, dirilis di v0.6.3): game punya status kedua yang terpisah dari kepemilikan. Tanda tamat dan catatan "Playable (60 FPS)" lama dipindahkan otomatis. Tersedia di formulir, tabel, kartu, detail, filter, impor, dan ekspor. Sekalian diperbaiki: menyimpan game emulator atau recomp tidak lagi mengisi platformnya dengan "Steam". Diuji lewat API pada database kosong dan salinan database, serta di browser pada 1366px dan 375px. Belum dicek di Docker.
 
 ## 7. Yang tersisa
 

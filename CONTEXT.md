@@ -14,7 +14,8 @@ Katalog pribadi untuk game, sinema, musik, dan bookmark web, dipasang di server 
 | Recomp | Port tidak resmi agar game konsol berjalan langsung di PC | `games.type = 'RECOMP'` |
 | Emulator | Game konsol yang dimainkan lewat emulator | `games.type = 'EMULATOR'` |
 | Status | Cara memiliki game: `Purchase`, `Free`, `Wishlist`, dan lainnya | `games.status`, `ownership_statuses` |
-| Tamat | Game sudah diselesaikan. Terpisah dari Status | `games.completed` |
+| Status Main | Sejauh mana game dimainkan: `Playing`, `Playable (60 FPS)` (khusus emulator dan recomp), `Completed`, atau kosong. Terpisah dari Status | `games.play_status` |
+| Tamat | Sama dengan Status Main `Completed`. `completed` selalu dihitung dari `play_status` | `games.completed` |
 | Taksonomi | Menu Genre, Poster, Platform, dan Status | `taxonomy.js`, `routes/taxonomy.js` |
 | Poster, cover | Berkas gambar di `public/images/covers/` | kolom `cover_url` |
 | ID item | Kode tampilan seperti `G-001`, dihitung dari `id` | `formatItemCode`, `parseItemCode` |
@@ -86,7 +87,7 @@ Login membuat token di tabel `sessions`. Token dikirim lewat cookie `saumabox_to
 ## Yang terjadi setiap server menyala
 
 1. Tabel dan kolom yang belum ada dibuat.
-2. Status game di luar sembilan status bawaan, termasuk yang kosong, diubah menjadi `Purchase`.
+2. Empat status dari versi awal (`Completed`, `Playable (60 FPS)`, `Playable`, `Installed`) diganti ke status kepemilikan dan Status Main yang sesuai, kecuali namanya didaftarkan di menu Status.
 3. Platform dan status bawaan yang tidak ada ditambahkan lagi, jadi yang sudah dihapus lewat menu akan muncul kembali.
 4. Data contoh diisi: genre, kreator, ulasan, aduan, dan bookmark bila tabelnya kosong.
 5. Akun contoh dari v0.6.1 ke bawah dinonaktifkan bila sandinya belum diganti.

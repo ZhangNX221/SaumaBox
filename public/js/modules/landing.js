@@ -145,7 +145,7 @@ Object.assign(app, {
                 </li>
                 <li>
                   <a href="https://github.com/ZhangNX221/SaumaBox/releases" target="_blank" rel="noopener noreferrer" class="footer-link-btn">
-                    Catatan rilis <span class="footer-version-tag">v0.6.2</span>
+                    Catatan rilis <span class="footer-version-tag">v0.6.3</span>
                   </a>
                 </li>
                 <li class="footer-plain-item">Lisensi MIT</li>

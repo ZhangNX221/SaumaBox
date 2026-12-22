@@ -4,7 +4,7 @@
 
 Object.assign(app, {
   renderSettingsSystem(s) {
-    const curVer = 'v0.6.2';
+    const curVer = 'v0.6.3';
     return `
       <div style="display:flex; flex-direction:column; gap:20px;">
         <!-- Card Utama: Status & Pembaruan Sistem -->
@@ -81,27 +81,23 @@ Object.assign(app, {
         <div class="module-card">
           <h3 style="font-size:1.05rem; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
             <span style="color:var(--accent-color);">${getIcon('layers', 'ui-icon', 16)}</span>
-            Catatan Pembaruan Terkini (v0.6.2)
+            Catatan Pembaruan Terkini (v0.6.3)
           </h3>
           <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:14px;">
             Peningkatan fitur, efisiensi penyimpanan, dan perbaikan antarmuka pada rilis ini:
           </p>
           <div class="changelog-list">
             <div class="changelog-item">
-              <span class="changelog-tag tag-system">Keamanan</span>
-              <span><strong>Akun contoh dinonaktifkan:</strong> Akun bawaan dari versi lama tidak bisa dipakai lagi. Instalasi baru meminta Anda membuat akun admin sendiri.</span>
+              <span class="changelog-tag tag-ui">Fitur</span>
+              <span><strong>Status Main:</strong> Tandai game sebagai Playing, Playable (60 FPS), atau Completed, terpisah dari status kepemilikan. Tanda tamat lama dipindahkan otomatis.</span>
             </div>
             <div class="changelog-item">
-              <span class="changelog-tag tag-system">Keamanan</span>
-              <span><strong>Akses publik ditegakkan di server:</strong> Katalog dan harga yang disembunyikan tidak lagi dikirim ke pengunjung.</span>
+              <span class="changelog-tag tag-system">Perbaikan</span>
+              <span><strong>Status kepemilikan:</strong> Status buatan sendiri tidak lagi berubah menjadi Purchase saat server dinyalakan ulang atau game diedit.</span>
             </div>
             <div class="changelog-item">
-              <span class="changelog-tag tag-system">Keamanan</span>
-              <span><strong>Kunci API:</strong> Kunci yang tersimpan hanya bisa dibaca setelah login.</span>
-            </div>
-            <div class="changelog-item">
-              <span class="changelog-tag tag-ui">Data</span>
-              <span><strong>Nilai koleksi:</strong> Beranda dan dashboard sekarang menghitung harga semua game, sama dengan Katalog Game.</span>
+              <span class="changelog-tag tag-system">Perbaikan</span>
+              <span><strong>Platform emulator dan recomp:</strong> Menyimpan game jenis ini tidak lagi mengisi platformnya dengan Steam.</span>
             </div>
           </div>
         </div>
@@ -163,7 +159,7 @@ Object.assign(app, {
         if (statusBadge) statusBadge.innerHTML = '<span class="badge badge-success" style="font-size:0.75rem;">✓ Sistem Mutakhir</span>';
         if (banner) { banner.className = 'system-update-banner success'; }
         if (title) title.textContent = 'SaumaBox Berjalan Pada Versi Terbaru';
-        if (desc) desc.innerHTML = `Aplikasi Anda sudah sinkron dengan versi rilis/commit terbaru (<strong>${res.latestVersion || res.currentVersion || 'v0.6.2'}</strong>). Tidak ada pembaruan tertunda.`;
+        if (desc) desc.innerHTML = `Aplikasi Anda sudah sinkron dengan versi rilis/commit terbaru (<strong>${res.latestVersion || res.currentVersion || 'v0.6.3'}</strong>). Tidak ada pembaruan tertunda.`;
         if (btnApply) btnApply.disabled = true;
         showToast('SaumaBox sudah dalam versi terbaru.', 'info');
       }
