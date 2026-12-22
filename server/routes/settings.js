@@ -62,7 +62,7 @@ router.get('/stats', (req, res) => {
   const emuGames = db.prepare("SELECT COUNT(*) as c FROM games WHERE type = 'EMULATOR'").get().c;
   const recompGames = db.prepare("SELECT COUNT(*) as c FROM games WHERE type = 'RECOMP'").get().c;
   const mobileGames = db.prepare("SELECT COUNT(*) as c FROM games WHERE type = 'MOBILE'").get().c;
-  const totalSpending = db.prepare("SELECT COALESCE(SUM(price), 0) as s FROM games WHERE type = 'PC' AND status = 'Purchase'").get().s;
+  const totalSpending = db.prepare("SELECT COALESCE(SUM(price), 0) as s FROM games").get().s;
 
   // Cinema breakdown
   const movies = db.prepare("SELECT COUNT(*) as c FROM cinema WHERE type = 'MOVIE'").get().c;

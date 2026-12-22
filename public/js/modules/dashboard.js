@@ -238,7 +238,7 @@ Object.assign(app, {
           <div class="stat-info">
             <span class="stat-label">Investasi Koleksi</span>
             <span class="stat-value stat-value-currency num">${formatRupiah(stats.totals.spending)}</span>
-            <span class="stat-sub">Estimasi belanja game PC</span>
+            <span class="stat-sub">Total harga semua game</span>
           </div>
         </div>
       </section>
