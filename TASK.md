@@ -21,14 +21,14 @@ Disusun 23 Desember 2026 dari pembacaan kode v0.6.1 ditambah perubahan sampai ta
 - [ ] **0.3b Bersihkan yang sudah terbit** (menunggu pemilik)
   - Riwayat git dan aset rilis lama masih memuat database serta berkas Excel itu. `docker-compose.yml` juga masih mengunduh paket v0.6.1.
   - Langkah: ganti sandi pemilik, terbitkan rilis baru, lalu putuskan soal riwayat git dan aset rilis lama.
-- [ ] **0.4 Tutup kunci API** (*diuji*)
-  - Masalah: `GET /api/settings` bisa dibaca tanpa login dan mengirim kunci TMDB, IGDB, serta Spotify.
+- [x] **0.4 Tutup kunci API** (23 Desember 2026)
+  - `GET /api/settings` sekarang perlu login. Beranda memakai `/public-config`, yang tidak memuat kunci.
   - Berkas: `server/routes/settings.js`
-  - Selesai bila: tanpa login dijawab 401, dan Beranda tetap berjalan lewat `/public-config`.
-- [ ] **0.5 Terapkan akses publik di server** (*diuji*)
-  - Masalah: saat akses publik, katalog game, dan harga dimatikan, `/api/games` tetap mengirim semua game beserta harganya.
-  - Berkas: `server/routes/{games,cinema,music,web,settings,taxonomy}.js`
-  - Selesai bila: katalog yang ditutup ditolak untuk pengunjung, termasuk lewat `/stats`, `/recent`, dan detail item, serta harga tidak dikirim saat disembunyikan.
+- [x] **0.5 Terapkan akses publik di server** (23 Desember 2026)
+  - Katalog yang ditutup dijawab 403, termasuk detail, album, artis, dan kategori. `/recent` dan `/stats` hanya memuat katalog yang dibuka. Harga dihapus dari jawaban saat disembunyikan, dan tidak bisa dipakai untuk mengurutkan.
+  - `/stats` untuk pengunjung tidak lagi memuat riwayat aktivitas. Seluruh `/api/taxonomy` perlu login.
+  - Berkas: `server/publicAccess.js`, `server/routes/{games,cinema,music,web,settings,taxonomy}.js`, `public/js/modules/games.js`
+  - Batasan: berkas gambar poster tetap bisa dibuka oleh orang yang tahu alamatnya.
 - [ ] **0.6 Jangan menimpa status game** (*diuji*)
   - Masalah: status buatan sendiri dan status kosong berubah menjadi `Purchase` setiap server dinyalakan ulang.
   - Berkas: `server/db.js` (migrasi status)

@@ -2,6 +2,9 @@ const express = require('express');
 const router = express.Router();
 const { getDb, logActivity } = require('../db');
 const { requireAuth } = require('../auth');
+const { requireCatalogAccess } = require('../publicAccess');
+
+router.use(requireCatalogAccess('web'));
 
 // GET /api/web — Daftar bookmark website
 router.get('/', (req, res) => {

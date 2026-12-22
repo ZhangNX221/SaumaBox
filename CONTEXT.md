@@ -37,15 +37,18 @@ node:sqlite: data/saumabox.sqlite        gambar: public/images/{covers,avatars}/
 | `db.js` | Koneksi, tabel inti, migrasi, pengaturan bawaan |
 | `db_schema.js` | Tabel dan kolom tambahan, serta data contoh |
 | `auth.js` | Hash scrypt, sesi, `requireAuth` |
+| `publicAccess.js` | Menentukan katalog dan harga yang boleh dilihat pengunjung |
 | `parser.js`, `excel.js` | Pembersihan data, CSV, Excel, pencocokan kolom |
 | `reset-admin.js` | Alat baris perintah untuk memulihkan akses admin |
 | `imageOptimizer.js` | Kompresi dengan sharp |
 
 | Rute | Membaca | Mengubah |
 |---|---|---|
-| `/api/games`, `/api/cinema`, `/api/music`, `/api/web` | Terbuka | Login |
-| `/api/settings` (termasuk `/stats`, `/recent`, `/public-config`) | Terbuka | Login |
-| `/api/taxonomy` | Terbuka untuk daftar genre, poster, platform, dan status | Login |
+| `/api/games`, `/api/cinema`, `/api/music`, `/api/web` | Mengikuti akses publik | Login |
+| `/api/settings` | Login | Login |
+| `/api/settings/stats`, `/recent` | Terbuka, isinya mengikuti akses publik | – |
+| `/api/settings/public-config`, `/version` | Terbuka | – |
+| `/api/taxonomy` | Login | Login |
 | `/api/data` | Login | Login |
 | `/api/metadata` | Login | – |
 | `/api/auth` | Status sesi terbuka | Login, kecuali masuk dan penyiapan |
@@ -116,8 +119,7 @@ Port di dalam container 3000, di host 3088. Contoh di `.env.example` memakai 308
 
 - **`data/saumabox.sqlite` pernah dilacak git** sampai v0.6.1. Membuka commit lama bisa menimpa database lokal, dan kembali ke `main` bisa menghapusnya. Pakai `git worktree` untuk melihat versi lama.
 - **Tidak ada akun bawaan.** Formulir penyiapan muncul bila tidak ada akun aktif. Instalasi dari v0.6.1 ke bawah tidak menampilkannya, karena sudah membawa akun lain; pemulihannya lewat `server/reset-admin.js`.
-- **Menyembunyikan katalog hanya berlaku di tampilan.** API tetap mengirim datanya.
-- **`GET /api/settings` terbuka** dan mengirim semua pengaturan, termasuk kunci API yang disimpan.
+- **Gambar poster selalu terbuka.** Menutup katalog menutup datanya, tetapi berkas di `public/images/` tetap bisa dibuka lewat alamatnya.
 - **Service worker** memakai nama cache tetap `saumabox-v1.3.0`, dan daftarnya masih menyebut dua modul yang sudah dihapus.
 
 Rencana perbaikannya ada di [TASK.md](TASK.md).

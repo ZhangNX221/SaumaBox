@@ -2,7 +2,10 @@ const express = require('express');
 const router = express.Router();
 const { getDb, logActivity } = require('../db');
 const { requireAuth } = require('../auth');
+const { requireCatalogAccess } = require('../publicAccess');
 const { cleanRating, cleanYear } = require('../parser');
+
+router.use(requireCatalogAccess('music'));
 
 // GET /api/music — List musik
 router.get('/', (req, res) => {

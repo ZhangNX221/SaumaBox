@@ -16,6 +16,7 @@ Object.assign(app, {
 
     const isAdmin = !!this.state.user;
     const canShowPrice = isAdmin || (this.state.publicConfig && this.state.publicConfig.public_show_prices !== false);
+    const statusSortCol = canShowPrice ? 'price' : 'status';
 
     const defaultPlatforms = ['Steam', 'GOG', 'EGS', 'Ubisoft', 'EA Origin'];
     const allPlatforms = Array.from(new Set([...defaultPlatforms, ...(res.filter_options.platforms || [])]));
@@ -220,7 +221,7 @@ Object.assign(app, {
                   <th>Platform</th>
                   <th>Ukuran</th>
                   <th class="sortable ${this.state.games.sortBy === 'rating' ? 'sorted' : ''}" onclick="app.sortCatalog('games', 'rating')">Rating <span class="sort-indicator">${this.state.games.sortBy === 'rating' ? (this.state.games.sortOrder === 'asc' ? '▲' : '▼') : '↕'}</span></th>
-                  <th class="sortable ${this.state.games.sortBy === 'price' ? 'sorted' : ''}" onclick="app.sortCatalog('games', 'price')">${canShowPrice ? 'Status &amp; Harga' : 'Status'} <span class="sort-indicator">${this.state.games.sortBy === 'price' ? (this.state.games.sortOrder === 'asc' ? '▲' : '▼') : '↕'}</span></th>
+                  <th class="sortable ${this.state.games.sortBy === statusSortCol ? 'sorted' : ''}" onclick="app.sortCatalog('games', '${statusSortCol}')">${canShowPrice ? 'Status &amp; Harga' : 'Status'} <span class="sort-indicator">${this.state.games.sortBy === statusSortCol ? (this.state.games.sortOrder === 'asc' ? '▲' : '▼') : '↕'}</span></th>
                   <th class="th-center">Unduh</th>
                   ${isAdmin ? '<th class="th-right">Aksi</th>' : ''}
                 </tr>

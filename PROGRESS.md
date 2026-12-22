@@ -83,6 +83,8 @@ Cek: tabel dan kartu Game, Cinema, dan Musik tanpa login, serta modal detail gam
 
 **Database keluar dari git** (23 Desember 2026): database dan berkas Excel hasil impor tidak dilacak lagi, dan ada `server/reset-admin.js`. Simulasi `git pull` pada instalasi lama: ditolak bila database sudah berubah, dan **menghapus database** bila belum berubah. Karena itu langkah khusus ditulis di README dan wajib masuk catatan rilis.
 
+**Akses publik dan kunci API** (23 Desember 2026): pembatasan pengunjung sekarang ditegakkan di server. Diuji lewat API untuk tiap katalog, harga, dan sakelar utama, sebagai pengunjung dan admin. Di browser desktop dicek tampilan pengunjung dengan Cinema dan harga ditutup, 10 halaman admin, dan sesi yang kedaluwarsa. Belum dicek di ponsel dan Docker.
+
 ## 7. Yang tersisa
 
 1. **"Tervalidasi & Sinkron" di Profil** adalah teks tetap, bukan hasil pemeriksaan (`profile.js`).

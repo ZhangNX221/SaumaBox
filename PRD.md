@@ -63,7 +63,7 @@ Status: **Ada** = berjalan di kode. **Sebagian** = ada batasan yang ditulis di s
 |---|---|---|
 | Login, sesi 7 atau 30 hari, ganti sandi, foto profil | Ada | Sandi di-hash dengan scrypt |
 | Penyiapan admin pertama | Ada | Muncul bila tidak ada akun aktif. Akses bisa dipulihkan lewat `server/reset-admin.js` |
-| Sakelar akses publik | Sebagian | Hanya menyembunyikan tampilan. API masih mengirim datanya |
+| Sakelar akses publik | Ada | Ditegakkan di server. Berkas gambar poster tetap terbuka bagi yang tahu alamatnya |
 | Nama aplikasi, logo, dan banner | Ada | Pengaturan › Tampilan |
 | Kelola genre, platform, status | Sebagian | Status buatan sendiri pada game kembali menjadi `Purchase` saat server dinyalakan ulang |
 | Pembaruan dari dalam aplikasi | Ada | Mengambil kode dari branch `main` |

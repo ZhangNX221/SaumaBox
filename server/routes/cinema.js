@@ -2,7 +2,10 @@ const express = require('express');
 const router = express.Router();
 const { getDb, logActivity } = require('../db');
 const { requireAuth } = require('../auth');
+const { requireCatalogAccess } = require('../publicAccess');
 const { cleanRating, cleanYear, cleanWatched } = require('../parser');
+
+router.use(requireCatalogAccess('cinema'));
 
 // GET /api/cinema — List cinema dengan filter, sort, search, dan pagination
 router.get('/', (req, res) => {

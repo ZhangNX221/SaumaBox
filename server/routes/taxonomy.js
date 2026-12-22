@@ -67,6 +67,9 @@ function parseItemCode(input) {
   return null;
 }
 
+// Seluruh data master hanya dipakai halaman admin
+router.use(requireAuth);
+
 // ============================================================
 // GENRES & TAGS
 // ============================================================

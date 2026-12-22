@@ -53,7 +53,7 @@ DATA_DIR=/tmp/saumabox-data PORT=3088 npm run dev
 
 - CommonJS, Express 5, dan `node:sqlite` yang sinkron. Satu berkas rute per domain di `server/routes/`.
 - Nilai dari pengguna selalu menjadi parameter `?`. Nama kolom untuk pengurutan diambil dari daftar yang diizinkan, seperti `allowedSortCols`.
-- Rute yang mengubah data wajib memakai `requireAuth`. Rute baca yang baru perlu diputuskan: boleh dilihat pengunjung atau tidak.
+- Rute yang mengubah data wajib memakai `requireAuth`. Rute baca yang menampilkan koleksi atau harga wajib mengikuti `getAccess(req)` dari `publicAccess.js`.
 - Rute tetap seperti `/categories` ditulis sebelum `/:id`.
 - Data masuk dibersihkan dengan fungsi `clean*` di `parser.js`.
 - Galat dijawab `{ error: 'kalimat Bahasa Indonesia' }` dengan kode HTTP yang tepat.

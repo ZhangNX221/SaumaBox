@@ -7,11 +7,12 @@ const { execSync } = require('child_process');
 const pkg = require('../../package.json');
 const { getDb, logActivity } = require('../db');
 const { requireAuth } = require('../auth');
+const { getAccess } = require('../publicAccess');
 
 const appRoot = path.resolve(__dirname, '..', '..');
 
-// GET /api/settings — Pengaturan aplikasi
-router.get('/', (req, res) => {
+// GET /api/settings — Semua pengaturan, termasuk kunci API (Admin only). Pengunjung memakai /public-config
+router.get('/', requireAuth, (req, res) => {
   const db = getDb();
   const rows = db.prepare('SELECT key, value FROM app_settings').all();
   const settings = {};
@@ -56,6 +57,20 @@ router.get('/stats', (req, res) => {
     GROUP BY category
     ORDER BY count DESC
   `).all();
+
+  // Pengunjung hanya menerima jumlah dari katalog yang dibuka, tanpa rincian dan riwayat aktivitas
+  if (!req.user) {
+    const access = getAccess(req);
+    const totals = {};
+    if (access.games) totals.games = totalGames;
+    if (access.cinema) totals.cinema = totalCinema;
+    if (access.music) totals.music = totalMusic;
+    if (access.web) totals.web = totalWeb;
+    if (access.games && access.prices) {
+      totals.spending = db.prepare('SELECT COALESCE(SUM(price), 0) as s FROM games').get().s;
+    }
+    return res.json({ totals });
+  }
 
   // Games breakdown
   const pcGames = db.prepare("SELECT COUNT(*) as c FROM games WHERE type = 'PC'").get().c;
@@ -276,7 +291,13 @@ router.get('/recent', (req, res) => {
     LIMIT ?
   `).all(limit);
 
-  res.json({ games, cinema, music, web });
+  const access = getAccess(req);
+  res.json({
+    games: !access.games ? [] : access.prices ? games : games.map(({ price, ...rest }) => rest),
+    cinema: access.cinema ? cinema : [],
+    music: access.music ? music : [],
+    web: access.web ? web : []
+  });
 });
 
 // GET /api/settings/version — Dapatkan informasi versi aplikasi saat ini
