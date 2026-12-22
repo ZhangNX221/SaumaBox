@@ -3,7 +3,9 @@
 
 | Versi   | Tanggal      | Status   |
 |---------|-------------|----------|
-| 1.0.0   | 2026-10-20  | Draft    |
+| 1.0.0   | 2026-10-20  | Arsip    |
+
+> **Arsip.** Ini rencana awal dan banyak yang sudah tidak sesuai aplikasi. Yang berlaku sekarang: [PRD.md](../../PRD.md).
 
 ---
 
@@ -74,6 +76,3 @@ Dokumen PRD ini dipecah menjadi beberapa file terpisah agar mudah dibaca dan di-
 |-------|------------|-----------|
 | 1.0.0 | 2026-10-20 | Initial draft — seluruh modul PRD |
 
----
-
-*Dokumen ini dihasilkan berdasarkan [prompt_master_prd_katalog_media.md](../prompt_master_prd_katalog_media.md)*
