@@ -48,7 +48,7 @@ Object.assign(app, {
 
       return `
         <tr>
-          <td class="font-mono td-center" style="color:var(--text-muted); width:32px;">${rowNum}</td>
+          <td class="num td-center" style="color:var(--text-muted); width:32px;">${rowNum}</td>
           <td class="td-center" style="width:36px;">${completedCheckbox}</td>
           <td class="cell-nowrap" style="width:68px;"><span class="badge badge-item-id font-mono" onclick="copyItemCode('${itemCode}', event)" title="Klik untuk salin ID unik">${itemCode}</span></td>
           <td style="width:52px;"><span class="badge badge-neutral">${g.type}</span></td>
@@ -57,17 +57,17 @@ Object.assign(app, {
             ${g.genre ? `<div class="cell-sub">${escapeHtml(g.genre)}</div>` : ''}
             ${g.type === 'RECOMP' && g.enhancements ? `<div class="cell-sub" style="color:var(--accent-color);">${escapeHtml(g.enhancements)}</div>` : ''}
           </td>
-          <td class="font-mono cell-nowrap">${escapeHtml(g.release_date || (g.year ? String(g.year) : '-'))}</td>
+          <td class="num cell-nowrap">${escapeHtml(g.release_date || (g.year ? String(g.year) : '-'))}</td>
           <td>
             <div>${escapeHtml(g.developer || '-')}</div>
             ${g.publisher && g.publisher !== g.developer ? `<div class="cell-sub">${escapeHtml(g.publisher)}</div>` : ''}
           </td>
           <td>${platformOrConsole}</td>
-          <td class="font-mono cell-nowrap">${escapeHtml(g.size_gb ? g.size_gb + ' GB' : '-')}</td>
-          <td class="font-mono cell-nowrap">${formatRating(g.rating)}</td>
+          <td class="num cell-nowrap">${escapeHtml(g.size_gb ? g.size_gb + ' GB' : '-')}</td>
+          <td class="num cell-nowrap">${formatRating(g.rating)}</td>
           <td>
             ${statusBadge}
-            ${priceText !== '-' ? `<div class="font-mono cell-sub" style="font-weight:700;">${priceText}</div>` : ''}
+            ${priceText !== '-' ? `<div class="num cell-sub" style="font-weight:700;">${priceText}</div>` : ''}
           </td>
           <td class="td-center cell-nowrap">${g.download_url ? `<a href="${escapeHtml(g.download_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="Akses Halaman Download" style="display:inline-flex; align-items:center; gap:3px; text-decoration:none;">${getIcon('download', 'ui-icon', 12)} Unduh</a>` : '<span style="color:var(--text-muted); font-size:0.8rem;">-</span>'}</td>
           ${isAdmin ? `<td class="td-right cell-nowrap">${actionButtons}</td>` : ''}
@@ -87,7 +87,7 @@ Object.assign(app, {
               ${g.genre ? `<span class="badge badge-neutral">${escapeHtml(g.genre)}</span>` : ''}
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="font-mono">${formatRating(g.rating)}</span>
+              <span class="num">${formatRating(g.rating)}</span>
               ${isAdmin ? `
                 <button class="quick-check-btn ${isCompleted ? 'active' : ''}" onclick="app.toggleGameCompleted(${g.id})" aria-label="${isCompleted ? 'Sudah tamat' : 'Belum tamat'}">
                   ${isCompleted ? getIcon('check', 'ui-icon', 14) : '<span class="quick-check-empty"></span>'}
@@ -98,7 +98,7 @@ Object.assign(app, {
           <div>
             <strong style="font-size:1.05rem;">${escapeHtml(g.title)}</strong>
             <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px; display:flex; flex-direction:column; gap:2px;">
-              ${releaseStr ? `<div><span style="color:var(--text-muted);">Tanggal Rilis:</span> <span class="font-mono">${escapeHtml(releaseStr)}</span></div>` : ''}
+              ${releaseStr ? `<div><span style="color:var(--text-muted);">Tanggal Rilis:</span> <span class="num">${escapeHtml(releaseStr)}</span></div>` : ''}
               ${g.developer ? `<div><span style="color:var(--text-muted);">Pengembang:</span> ${escapeHtml(g.developer)}</div>` : ''}
               ${g.publisher ? `<div><span style="color:var(--text-muted);">Penerbit:</span> ${escapeHtml(g.publisher)}</div>` : ''}
             </div>
@@ -109,7 +109,7 @@ Object.assign(app, {
               ${g.console ? `<span class="badge badge-neutral">${escapeHtml(g.console)}</span>` : ''}
               ${g.status ? `<span class="badge ${getStatusBadgeClass(g.status)}">${escapeHtml(g.status)}</span>` : ''}
             </div>
-            <div class="font-mono" style="font-weight:700;">
+            <div class="num" style="font-weight:700;">
               ${canShowPrice && g.type === 'PC' && g.price > 0 ? formatRupiah(g.price) : ''}
             </div>
           </div>
@@ -243,7 +243,7 @@ Object.assign(app, {
               </select>
             </div>
             ${canShowPrice && (type === 'PC' || type === 'ALL') ? `
-              <span class="kpi-value" style="font-size:0.95rem; color:var(--text-primary); font-family:var(--font-mono);">
+              <span class="kpi-value num" style="font-size:0.95rem; color:var(--text-primary);">
                 Estimasi Aset: <strong>${formatRupiah(this.state.games.totalPrice)}</strong>
               </span>` : '<span style="font-size:0.85rem; color:var(--text-secondary);">Koleksi game terkurasi.</span>'}
           </div>

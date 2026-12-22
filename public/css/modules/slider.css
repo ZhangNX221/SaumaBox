@@ -186,14 +186,16 @@
   .media-slider-track .media-card-footer {
     padding-top: 3px;
     gap: 2px;
-    flex-wrap: nowrap;
+    /* Cards are ~81px wide: a second line beats clipping both labels */
+    flex-wrap: wrap;
     justify-content: space-between;
   }
 
   .media-slider-track .media-card-footer .badge {
+    display: inline-block;
     font-size: 0.68rem;
     padding: 1px 4px;
-    max-width: 55%;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -211,20 +213,21 @@
     left: 3px;
     right: 3px;
     gap: 2px;
+    flex-wrap: wrap;
   }
 
   .media-slider-track .poster-overlay-top .badge {
+    display: inline-block;
     font-size: 0.68rem;
     padding: 1px 4px;
-    max-width: 50%;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .media-slider-track .poster-overlay-top .badge-rating {
-    font-size: 0.68rem;
-    padding: 1px 4px;
+    display: inline-flex;
   }
 
   .showcase-row-header {

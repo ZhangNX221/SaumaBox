@@ -95,7 +95,7 @@
 
 .notif-header-count {
   font-size: 0.72rem;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   color: #38bdf8;
   font-weight: 600;
 }
@@ -210,7 +210,7 @@
 .notif-item-time {
   font-size: 0.7rem;
   color: var(--text-muted);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   margin-top: 4px;
 }
 

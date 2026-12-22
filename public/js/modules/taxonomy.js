@@ -172,7 +172,7 @@ Object.assign(app, {
       const { paged, total, totalPages, curPage } = paginateAndSort(genres);
       const rows = paged.map((g, idx) => `
         <tr>
-          <td class="font-mono" style="width:40px; text-align:center; color:var(--text-muted);">${(curPage - 1) * limit + idx + 1}</td>
+          <td class="num" style="width:40px; text-align:center; color:var(--text-muted);">${(curPage - 1) * limit + idx + 1}</td>
           <td><strong>${escapeHtml(g.name)}</strong></td>
           <td style="text-align:center;"><span class="badge badge-purple">${escapeHtml(g.media_type.toUpperCase())}</span></td>
           <td style="color:var(--text-secondary);">${escapeHtml(g.description || '-')}</td>
@@ -207,7 +207,7 @@ Object.assign(app, {
       const { paged, total, totalPages, curPage } = paginateAndSort(platforms);
       const rows = paged.map((p, idx) => `
         <tr>
-          <td class="font-mono" style="width:40px; text-align:center; color:var(--text-muted);">${(curPage - 1) * limit + idx + 1}</td>
+          <td class="num" style="width:40px; text-align:center; color:var(--text-muted);">${(curPage - 1) * limit + idx + 1}</td>
           <td><strong>${escapeHtml(p.name)}</strong></td>
           <td style="text-align:center;"><span class="badge badge-steam">${escapeHtml(p.category)}</span></td>
           <td style="color:var(--text-secondary); font-size:0.85rem;">${escapeHtml(p.notes || '-')}</td>
@@ -240,7 +240,7 @@ Object.assign(app, {
       const { paged, total, totalPages, curPage } = paginateAndSort(statuses);
       const rows = paged.map((s, idx) => `
         <tr>
-          <td class="font-mono" style="width:40px; text-align:center; color:var(--text-muted);">${(curPage - 1) * limit + idx + 1}</td>
+          <td class="num" style="width:40px; text-align:center; color:var(--text-muted);">${(curPage - 1) * limit + idx + 1}</td>
           <td><strong>${escapeHtml(s.name)}</strong></td>
           <td style="text-align:center;"><span class="badge ${escapeHtml(s.badge_color || 'badge-neutral')}">${escapeHtml(s.name)}</span></td>
           <td style="color:var(--text-secondary); font-size:0.85rem;">${escapeHtml(s.description || '-')}</td>

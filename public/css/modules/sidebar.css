@@ -356,6 +356,11 @@
   gap: 8px;
 }
 
+/* The sticky header is up to 69px tall; keep scrolled-to and focused items clear of it */
+html {
+  scroll-padding-top: 84px;
+}
+
 .site-header {
   position: sticky;
   top: 0;

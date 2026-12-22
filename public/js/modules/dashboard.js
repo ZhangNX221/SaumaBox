@@ -182,7 +182,7 @@ Object.assign(app, {
       }
       return `
         <tr>
-          <td class="font-mono" style="font-size:0.75rem; white-space:nowrap;">${formatDateTime(log.created_at)}</td>
+          <td class="num" style="font-size:0.75rem; white-space:nowrap;">${formatDateTime(log.created_at)}</td>
           <td><span class="badge ${badgeClass}">${escapeHtml(log.action)}</span></td>
           <td><strong>${escapeHtml(log.module)}</strong></td>
           <td>${escapeHtml(log.item_title || '-')}</td>

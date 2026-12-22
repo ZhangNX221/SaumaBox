@@ -145,7 +145,7 @@ Object.assign(app, {
                 </li>
                 <li>
                   <a href="https://github.com/ZhangNX221/SaumaBox/releases" target="_blank" rel="noopener noreferrer" class="footer-link-btn">
-                    Catatan rilis <span class="footer-version-tag">v0.6.0</span>
+                    Catatan rilis <span class="footer-version-tag">v0.6.1</span>
                   </a>
                 </li>
                 <li class="footer-plain-item">Lisensi MIT</li>
@@ -351,7 +351,7 @@ Object.assign(app, {
 
     const cfg = this.state.publicConfig || {};
     const showPrice = !!this.state.user || cfg.public_show_prices !== false;
-    const priceText = showPrice && g.type === 'PC' && g.price > 0 ? formatRupiah(g.price) : (g.status || 'Koleksi');
+    const priceText = showPrice && g.type === 'PC' && g.price > 0 ? formatRupiah(g.price) : '';
 
     return `
       <article class="media-card" onclick="app.openMediaDetail('games', ${g.id})" tabindex="0" onkeydown="if(event.key==='Enter')app.openMediaDetail('games', ${g.id})">
@@ -369,7 +369,7 @@ Object.assign(app, {
           <div class="card-media-sub">${escapeHtml(g.developer || g.publisher || g.console || 'Katalog Game')}</div>
           <div class="media-card-footer">
             <span class="badge ${getStatusBadgeClass(g.status)}">${escapeHtml(g.status || 'Tersedia')}</span>
-            <span class="num card-media-extra" style="font-weight:600;">${priceText}</span>
+            ${priceText ? `<span class="num card-media-extra" style="font-weight:600;">${priceText}</span>` : ''}
           </div>
         </div>
       </article>
@@ -442,13 +442,13 @@ Object.assign(app, {
           <table class="media-detail-table">
             ${idRowHtml}
             <tr><td>Kategori Koleksi</td><td><span class="badge badge-neutral">${item.type}</span></td></tr>
-            <tr><td>Tanggal Rilis</td><td><span class="font-mono">${escapeHtml(item.release_date || (item.year ? String(item.year) : '-'))}</span></td></tr>
+            <tr><td>Tanggal Rilis</td><td><span class="num">${escapeHtml(item.release_date || (item.year ? String(item.year) : '-'))}</span></td></tr>
             <tr><td>Genre Permainan</td><td>${item.genre ? `<span class="badge badge-neutral">${escapeHtml(item.genre)}</span>` : '<span style="color:var(--text-muted);">-</span>'}</td></tr>
             <tr><td>Pengembang (Developer)</td><td>${escapeHtml(item.developer || '-')}</td></tr>
             <tr><td>Penerbit (Publisher)</td><td>${escapeHtml(item.publisher || '-')}</td></tr>
             ${item.type === 'PC' ? `
               <tr><td>Platform</td><td><span class="badge ${getPlatformBadgeClass(item.platform)}">${escapeHtml(item.platform || '-')}</span></td></tr>
-              ${(!!this.state.user || !this.state.publicConfig || this.state.publicConfig.public_show_prices !== false) ? `<tr><td>Estimasi Harga</td><td class="font-mono">${item.price ? formatRupiah(item.price) : 'Rp 0'}</td></tr>` : ''}
+              ${(!!this.state.user || !this.state.publicConfig || this.state.publicConfig.public_show_prices !== false) ? `<tr><td>Estimasi Harga</td><td class="num">${item.price ? formatRupiah(item.price) : 'Rp 0'}</td></tr>` : ''}
             ` : ''}
             ${item.type === 'EMULATOR' ? `
               <tr><td>Konsol Asal</td><td><span class="badge badge-neutral">${escapeHtml(item.console || '-')}</span></td></tr>
@@ -461,8 +461,8 @@ Object.assign(app, {
               <tr><td>Versi Port</td><td class="font-mono">${escapeHtml(item.port_version || '-')}</td></tr>
               <tr><td>Peningkatan Fitur</td><td>${escapeHtml(item.enhancements || '-')}</td></tr>
             ` : ''}
-            <tr><td>Kapasitas Penyimpanan</td><td class="font-mono">${escapeHtml(item.size_gb ? item.size_gb + ' GB' : '-')}</td></tr>
-            <tr><td>Skor Penilaian</td><td class="font-mono">${formatRating(item.rating)}</td></tr>
+            <tr><td>Kapasitas Penyimpanan</td><td class="num">${escapeHtml(item.size_gb ? item.size_gb + ' GB' : '-')}</td></tr>
+            <tr><td>Skor Penilaian</td><td class="num">${formatRating(item.rating)}</td></tr>
             <tr><td>Status Koleksi</td><td><span class="badge ${getStatusBadgeClass(item.status)}">${escapeHtml(item.status || '-')}</span></td></tr>
             ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Buka halaman unduhan ${getIcon('externalLink', 'ui-icon', 12)}</a></td></tr>` : ''}
           </table>
@@ -473,14 +473,14 @@ Object.assign(app, {
           <table class="media-detail-table">
             ${idRowHtml}
             <tr><td>Jenis Tayangan</td><td><span class="badge ${getCinemaTypeBadgeClass(item.type)}">${item.type}</span></td></tr>
-            <tr><td>Tahun Rilis</td><td class="font-mono">${item.year || '-'}</td></tr>
+            <tr><td>Tahun Rilis</td><td class="num">${item.year || '-'}</td></tr>
             <tr><td>Genre Sinema</td><td>${escapeHtml(item.genre || '-')}</td></tr>
             <tr><td>Studio Produksi</td><td>${escapeHtml(item.studio || '-')}</td></tr>
             <tr><td>Negara Asal</td><td>${escapeHtml(item.country || '-')}</td></tr>
             <tr><td>Klasifikasi Usia</td><td><span class="badge badge-neutral">${escapeHtml(item.age_rating || '-')}</span></td></tr>
-            ${item.total_episodes ? `<tr><td>Jumlah Episode</td><td class="font-mono">${item.total_episodes} eps</td></tr>` : ''}
-            ${item.total_seasons ? `<tr><td>Jumlah Musim</td><td class="font-mono">${item.total_seasons} musim</td></tr>` : ''}
-            <tr><td>Skor IMDb</td><td class="font-mono">${formatRating(item.rating)}</td></tr>
+            ${item.total_episodes ? `<tr><td>Jumlah Episode</td><td class="num">${item.total_episodes} eps</td></tr>` : ''}
+            ${item.total_seasons ? `<tr><td>Jumlah Musim</td><td class="num">${item.total_seasons} musim</td></tr>` : ''}
+            <tr><td>Skor IMDb</td><td class="num">${formatRating(item.rating)}</td></tr>
             <tr><td>Status Menonton</td><td><span class="badge ${item.watched ? 'badge-success' : 'badge-neutral'}">${item.watched ? 'Sudah Ditonton' : 'Belum Ditonton'}</span></td></tr>
             ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Buka halaman unduhan ${getIcon('externalLink', 'ui-icon', 12)}</a></td></tr>` : ''}
           </table>
@@ -492,11 +492,11 @@ Object.assign(app, {
             ${idRowHtml}
             <tr><td>Musisi / Artis</td><td><strong>${escapeHtml(item.artist || '-')}</strong></td></tr>
             <tr><td>Judul Album</td><td>${escapeHtml(item.album || '-')}</td></tr>
-            <tr><td>Tahun Rilis</td><td class="font-mono">${item.year || '-'}</td></tr>
+            <tr><td>Tahun Rilis</td><td class="num">${item.year || '-'}</td></tr>
             <tr><td>Genre Musik</td><td>${escapeHtml(item.genre || '-')}</td></tr>
             <tr><td>Format / Platform</td><td><span class="badge badge-info">${escapeHtml(item.platform || '-')}</span></td></tr>
-            <tr><td>Ukuran Berkas</td><td class="font-mono">${item.size_mb ? item.size_mb + ' MB' : '-'}</td></tr>
-            <tr><td>Skor Penilaian</td><td class="font-mono">${formatRating(item.rating)}</td></tr>
+            <tr><td>Ukuran Berkas</td><td class="num">${item.size_mb ? item.size_mb + ' MB' : '-'}</td></tr>
+            <tr><td>Skor Penilaian</td><td class="num">${formatRating(item.rating)}</td></tr>
             <tr><td>Tanda Favorit</td><td>${item.is_favorite ? '<span class="badge badge-danger">Favorit</span>' : '<span class="badge badge-neutral">Standar</span>'}</td></tr>
             ${item.download_url ? `<tr><td>Link Download</td><td><a href="${escapeHtml(item.download_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); font-weight:600;">Buka halaman unduhan ${getIcon('externalLink', 'ui-icon', 12)}</a></td></tr>` : ''}
             ${item.notes ? `<tr><td>Catatan Pribadi</td><td>${escapeHtml(item.notes)}</td></tr>` : ''}

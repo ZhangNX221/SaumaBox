@@ -221,13 +221,13 @@ Object.assign(app, {
           </div>
           <div class="profile-system-tile">
             <span class="profile-system-label">Enkripsi Kredensial</span>
-            <div class="profile-system-val font-mono">
-              ${getIcon('lock', 'ui-icon', 14)} PBKDF2 / SHA-256
+            <div class="profile-system-val">
+              ${getIcon('lock', 'ui-icon', 14)} scrypt
             </div>
           </div>
           <div class="profile-system-tile">
             <span class="profile-system-label">Waktu Registrasi Akun</span>
-            <div class="profile-system-val font-mono">
+            <div class="profile-system-val num">
               ${user.createdAt ? formatDate(user.createdAt) : '21 Okt 2026'}
             </div>
           </div>

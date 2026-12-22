@@ -4,7 +4,7 @@
 
 Object.assign(app, {
   renderSettingsSystem(s) {
-    const curVer = 'v0.6.0';
+    const curVer = 'v0.6.1';
     return `
       <div style="display:flex; flex-direction:column; gap:20px;">
         <!-- Card Utama: Status & Pembaruan Sistem -->
@@ -81,31 +81,27 @@ Object.assign(app, {
         <div class="module-card">
           <h3 style="font-size:1.05rem; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
             <span style="color:var(--accent-color);">${getIcon('layers', 'ui-icon', 16)}</span>
-            Catatan Pembaruan Terkini (v0.6.0)
+            Catatan Pembaruan Terkini (v0.6.1)
           </h3>
           <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:14px;">
             Peningkatan fitur, efisiensi penyimpanan, dan perbaikan antarmuka pada rilis ini:
           </p>
           <div class="changelog-list">
             <div class="changelog-item">
-              <span class="changelog-tag tag-ui">Antarmuka</span>
-              <span><strong>Tampilan lebih tenang:</strong> Layout, tema gelap, dan emas tetap sama. Glow, gradien, blur, dan label huruf kapital dihapus. Emas solid kini hanya untuk tombol aksi utama, posisi aktif ditandai tint emas tipis.</span>
-            </div>
-            <div class="changelog-item">
-              <span class="changelog-tag tag-new">Beranda</span>
-              <span><strong>Rak cover di hero:</strong> Latar hero kini memakai cover dari koleksi Anda sendiri. Jumlah per kategori bisa diklik untuk langsung ke barisnya.</span>
-            </div>
-            <div class="changelog-item">
               <span class="changelog-tag tag-system">Perbaikan</span>
-              <span><strong>Pesan password salah:</strong> Login dengan password salah sekarang menampilkan pesan di form, tidak lagi diam-diam memuat ulang modal.</span>
+              <span><strong>Gulir ke kategori:</strong> Judul baris tidak lagi tertutup header saat jumlah kategori di beranda diklik.</span>
             </div>
             <div class="changelog-item">
               <span class="changelog-tag tag-ui">Mobile</span>
-              <span><strong>Teks kecil lebih terbaca:</strong> Badge kartu, peringkat poster, dan label statistik di layar ponsel dinaikkan ukurannya.</span>
+              <span><strong>Badge kartu tidak terpotong:</strong> Platform, rating, dan status di kartu beranda sekarang turun ke baris berikutnya bila tidak muat. Teks status yang dobel dihapus.</span>
             </div>
             <div class="changelog-item">
-              <span class="changelog-tag tag-system">Aksesibilitas</span>
-              <span><strong>Keyboard dan gerak:</strong> Elemen yang bisa diklik dapat dipakai dengan Enter dan Spasi, cincin fokus terlihat, dan animasi mengikuti pengaturan kurangi gerak.</span>
+              <span class="changelog-tag tag-ui">Antarmuka</span>
+              <span><strong>Angka lebih seragam:</strong> Tanggal, harga, ukuran, dan rating memakai font yang sama dengan teks lain. Filter aktif di Katalog Web mengikuti gaya menu aktif.</span>
+            </div>
+            <div class="changelog-item">
+              <span class="changelog-tag tag-system">Perbaikan</span>
+              <span><strong>Info enkripsi di Profil:</strong> Metode enkripsi kata sandi sekarang tertulis benar, yaitu scrypt.</span>
             </div>
           </div>
         </div>
@@ -167,7 +163,7 @@ Object.assign(app, {
         if (statusBadge) statusBadge.innerHTML = '<span class="badge badge-success" style="font-size:0.75rem;">✓ Sistem Mutakhir</span>';
         if (banner) { banner.className = 'system-update-banner success'; }
         if (title) title.textContent = 'SaumaBox Berjalan Pada Versi Terbaru';
-        if (desc) desc.innerHTML = `Aplikasi Anda sudah sinkron dengan versi rilis/commit terbaru (<strong>${res.latestVersion || res.currentVersion || 'v0.6.0'}</strong>). Tidak ada pembaruan tertunda.`;
+        if (desc) desc.innerHTML = `Aplikasi Anda sudah sinkron dengan versi rilis/commit terbaru (<strong>${res.latestVersion || res.currentVersion || 'v0.6.1'}</strong>). Tidak ada pembaruan tertunda.`;
         if (btnApply) btnApply.disabled = true;
         showToast('SaumaBox sudah dalam versi terbaru.', 'info');
       }

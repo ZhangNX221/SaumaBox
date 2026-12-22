@@ -95,7 +95,7 @@ Object.assign(app, {
 
         return `
           <tr>
-            <td class="font-mono td-center" style="color:var(--text-muted); width:32px;">${rowNum}</td>
+            <td class="num td-center" style="color:var(--text-muted); width:32px;">${rowNum}</td>
             <td class="td-center" style="width:36px;">${favButton}</td>
             <td class="cell-nowrap" style="width:68px;"><span class="badge badge-item-id font-mono" onclick="copyItemCode('${itemCode}', event)" title="Klik untuk salin ID unik">${itemCode}</span></td>
             <td>
@@ -106,15 +106,15 @@ Object.assign(app, {
               <div><strong>${escapeHtml(m.artist || '-')}</strong></div>
               ${m.album ? `<div class="cell-sub">${escapeHtml(m.album)}</div>` : ''}
             </td>
-            <td class="font-mono cell-nowrap">
+            <td class="num cell-nowrap">
               <div>${m.year || '-'}</div>
               ${m.genre ? `<div class="cell-sub">${escapeHtml(m.genre)}</div>` : ''}
             </td>
             <td>
               ${m.platform ? `<span class="badge badge-neutral">${escapeHtml(m.platform)}</span>` : '<span style="color:var(--text-muted);">-</span>'}
-              ${m.size_mb ? `<div class="cell-sub font-mono" style="font-weight:700;">${m.size_mb} MB</div>` : ''}
+              ${m.size_mb ? `<div class="cell-sub num" style="font-weight:700;">${m.size_mb} MB</div>` : ''}
             </td>
-            <td class="font-mono cell-nowrap">${formatRating(m.rating)}</td>
+            <td class="num cell-nowrap">${formatRating(m.rating)}</td>
             <td class="td-center cell-nowrap">${m.download_url ? `<a href="${escapeHtml(m.download_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="Akses Halaman Download / Trek" style="display:inline-flex; align-items:center; gap:3px; text-decoration:none;">${getIcon('download', 'ui-icon', 12)} Unduh</a>` : '<span style="color:var(--text-muted); font-size:0.8rem;">-</span>'}</td>
             ${isAdmin ? `<td class="td-right cell-nowrap">${actionButtons}</td>` : ''}
           </tr>`;
@@ -194,7 +194,7 @@ Object.assign(app, {
                 ${m.platform ? `<span class="badge badge-neutral">${escapeHtml(m.platform)}</span>` : ''}
                 ${m.genre ? `<span class="badge badge-neutral">${escapeHtml(m.genre)}</span>` : ''}
               </div>
-              <span class="font-mono">${formatRating(m.rating)}</span>
+              <span class="num">${formatRating(m.rating)}</span>
             </div>
             ${isAdmin ? `
               <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid var(--border-subtle); padding-top:8px;">

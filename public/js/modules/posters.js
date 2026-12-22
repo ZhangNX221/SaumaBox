@@ -136,7 +136,7 @@ Object.assign(app, {
             <td>
               ${linkBadges}
             </td>
-            <td class="font-mono" style="font-size:0.78rem; color:var(--text-secondary); white-space:nowrap;">
+            <td class="num" style="font-size:0.78rem; color:var(--text-secondary); white-space:nowrap;">
               ${typeof formatDateTime === 'function' ? formatDateTime(p.updated_at) : p.updated_at}
             </td>
             <td style="text-align:right; white-space:nowrap;" onclick="event.stopPropagation();">
@@ -163,7 +163,7 @@ Object.assign(app, {
                   <span class="table-checkbox-custom">${getIcon('check', 'ui-icon', 12)}</span>
                 </label>
                 <span class="badge badge-neutral">${p.ext}</span>
-                <span class="font-mono" style="font-size:0.75rem; color:var(--text-secondary);">${p.size_formatted}</span>
+                <span class="num" style="font-size:0.75rem; color:var(--text-secondary);">${p.size_formatted}</span>
               </div>
               <span style="font-size:0.72rem; color:var(--text-muted);">${typeof formatDate === 'function' ? formatDate(p.updated_at) : ''}</span>
             </div>

@@ -40,7 +40,7 @@ Object.assign(app, {
 
       return `
         <tr>
-          <td class="font-mono td-center" style="color:var(--text-muted); width:32px;">${rowNum}</td>
+          <td class="num td-center" style="color:var(--text-muted); width:32px;">${rowNum}</td>
           <td class="td-center" style="width:36px;">${checkbox}</td>
           <td class="cell-nowrap" style="width:68px;"><span class="badge badge-item-id font-mono" onclick="copyItemCode('${itemCode}', event)" title="Klik untuk salin ID unik">${itemCode}</span></td>
           <td style="width:52px;"><span class="badge badge-neutral">${c.type}</span></td>
@@ -48,8 +48,8 @@ Object.assign(app, {
             <strong>${escapeHtml(c.title)}</strong>
             ${c.genre ? `<div class="cell-sub">${escapeHtml(c.genre)}</div>` : ''}
           </td>
-          <td class="font-mono cell-nowrap">${formatRating(c.rating)}</td>
-          <td class="font-mono cell-nowrap">
+          <td class="num cell-nowrap">${formatRating(c.rating)}</td>
+          <td class="num cell-nowrap">
             <div>${c.year || '-'}</div>
             ${c.age_rating ? `<div class="cell-sub"><span class="badge badge-neutral" style="font-size:0.65rem; padding:1px 4px;">${escapeHtml(c.age_rating)}</span></div>` : ''}
           </td>
@@ -57,7 +57,7 @@ Object.assign(app, {
             <div>${escapeHtml(c.studio || '-')}</div>
             ${c.country ? `<div class="cell-sub">${escapeHtml(c.country)}</div>` : ''}
           </td>
-          <td class="font-mono cell-nowrap">${c.total_episodes ? c.total_episodes + ' Ep' : (c.total_seasons ? c.total_seasons + ' S' : '-')}</td>
+          <td class="num cell-nowrap">${c.total_episodes ? c.total_episodes + ' Ep' : (c.total_seasons ? c.total_seasons + ' S' : '-')}</td>
           <td class="td-center cell-nowrap">${c.download_url ? `<a href="${escapeHtml(c.download_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="Akses Halaman Download / Tonton" style="display:inline-flex; align-items:center; gap:3px; text-decoration:none;">${getIcon('download', 'ui-icon', 12)} Unduh</a>` : '<span style="color:var(--text-muted); font-size:0.8rem;">-</span>'}</td>
           ${isAdmin ? `<td class="td-right cell-nowrap">${actionButtons}</td>` : ''}
         </tr>
@@ -133,7 +133,7 @@ Object.assign(app, {
               <span class="badge badge-neutral">${c.type}</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="font-mono">${formatRating(c.rating)}</span>
+              <span class="num">${formatRating(c.rating)}</span>
               ${isAdmin ? `
                 <button class="quick-check-btn ${isWatched ? 'active' : ''}" onclick="app.toggleCinemaWatched(${c.id})" aria-label="${isWatched ? 'Sudah ditonton' : 'Belum ditonton'}">
                   ${isWatched ? getIcon('check', 'ui-icon', 14) : '<span class="quick-check-empty"></span>'}
