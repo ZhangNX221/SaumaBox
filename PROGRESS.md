@@ -1,6 +1,6 @@
 # Progres SaumaBox
 
-Rangkuman pekerjaan redesain antarmuka sampai rilis **v0.6.1**. v0.6.0 dikerjakan 9 Desember 2026, v0.6.1 pada 22 Desember 2026.
+Rangkuman pekerjaan redesain antarmuka dan rilis sesudahnya sampai **v0.6.2**. v0.6.0 dikerjakan 9 Desember 2026, v0.6.1 pada 22 Desember, dan v0.6.2 pada 23 Desember 2026.
 
 ## Ringkasan status
 
@@ -10,7 +10,8 @@ Rangkuman pekerjaan redesain antarmuka sampai rilis **v0.6.1**. v0.6.0 dikerjaka
 | Naik versi 0.5.3 ke 0.6.0 dan screenshot README | Selesai, sudah di `main` (`4f716e6`) |
 | Rilis [v0.6.0](https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.6.0) dengan aset `saumabox.tar.gz` | Selesai |
 | Perbaikan [v0.6.1](https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.6.1) (bagian 6) | Selesai, dirilis |
-| Instalasi Docker baru dari rilis v0.6.1 | **Belum dicoba** |
+| Rilis [v0.6.2](https://github.com/ZhangNX221/SaumaBox/releases/tag/v0.6.2) (keamanan dan database keluar dari git) | Selesai, dirilis 23 Desember 2026 |
+| Instalasi Docker baru dari paket v0.6.2 | Dicoba: penyiapan admin, login, dan `reset-admin.js` berjalan. ZIP poster gagal (TASK 1.5) |
 
 ## 1. Permintaan dan pilihan
 

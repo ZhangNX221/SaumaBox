@@ -19,8 +19,8 @@ Disusun 23 Desember 2026 dari pembacaan kode v0.6.1 ditambah perubahan sampai ta
   - `server/reset-admin.js` memulihkan akses pada instalasi yang terlanjur membawa akun lain.
   - Berkas: `.gitignore`, `data/`, `server/reset-admin.js`, `README.md`
 - [ ] **0.3b Bersihkan yang sudah terbit** (menunggu pemilik)
-  - Riwayat git dan aset rilis lama masih memuat database serta berkas Excel itu. `docker-compose.yml` juga masih mengunduh paket v0.6.1.
-  - Langkah: ganti sandi pemilik, terbitkan rilis baru, lalu putuskan soal riwayat git dan aset rilis lama.
+  - Riwayat git dan aset rilis lama masih memuat database serta berkas Excel itu.
+  - Langkah: ganti sandi pemilik, lalu putuskan soal riwayat git dan aset rilis lama.
 - [x] **0.4 Tutup kunci API** (23 Desember 2026)
   - `GET /api/settings` sekarang perlu login. Beranda memakai `/public-config`, yang tidak memuat kunci.
   - Berkas: `server/routes/settings.js`
@@ -40,7 +40,7 @@ Disusun 23 Desember 2026 dari pembacaan kode v0.6.1 ditambah perubahan sampai ta
 - [ ] **1.2 Harga dari Steam** (*dari kode*): harga dolar dimasukkan ke kolom rupiah, misalnya 59,99 dolar menjadi Rp 60. Berkas: `server/routes/metadata.js`.
 - [ ] **1.3 Isian karangan pada metadata** (*dari kode*): rating 8.5, "Steam Creator", dan sejenisnya diisi saat sumber tidak punya datanya. Kosongkan saja. Berkas: `server/routes/metadata.js`.
 - [ ] **1.4 Tombol "Uji" yang selalu berhasil** (*dari kode*): TMDB, IGDB, dan Spotify tidak pernah dihubungi. Berkas: `server/routes/{metadata,settings}.js`, `admin.js`. Keputusan pemilik: bangun integrasinya atau hapus isiannya.
-- [ ] **1.5 ZIP poster di Docker** (*dari kode*): memakai perintah `zip`, yang tidak dipasang di `Dockerfile` maupun `docker-compose.yml`. Coba dulu di container.
+- [ ] **1.5 ZIP poster di Docker** (*diuji* di `node:22-alpine`, gagal dengan 500): memakai perintah `zip`, yang tidak dipasang di `Dockerfile` maupun `docker-compose.yml`.
 - [ ] **1.6 Gambar tidak ikut dicadangkan** (*dari kode*): cadangan hanya memuat database, dan dengan `Dockerfile` gambarnya hilang saat container dibuat ulang. Pertimbangkan memindahkan unggahan ke `DATA_DIR`.
 - [ ] **1.7 Batasi percobaan login** (*dari kode*): saat ini tidak ada batas.
 - [ ] **1.8 Pustaka dengan celah yang diketahui** (`npm audit`, 23 Desember 2026: 3 tinggi, 1 sedang). `xlsx` dari npm tidak punya perbaikan, jadi perlu sumber atau pustaka lain. Uji ulang impor dan ekspor sesudahnya.
@@ -64,7 +64,6 @@ Disusun 23 Desember 2026 dari pembacaan kode v0.6.1 ditambah perubahan sampai ta
 
 ## Belum dicek
 
-- [ ] Instalasi Docker baru dari rilis v0.6.1
 - [ ] Halaman admin di ponsel
 - [ ] Kontras warna, ukuran tablet, `prefers-reduced-motion`, dan `forced-colors`
 
